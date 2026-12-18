@@ -1,0 +1,2075 @@
+{
+  "items": {
+    "dagger": {
+      "id": "dagger",
+      "name": "단검",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "dagger",
+      "slot": "weapon",
+      "dice": [
+        1,
+        4
+      ],
+      "ap": 3,
+      "strSides": 3,
+      "apSides": 5,
+      "twoHanded": false
+    },
+    "sword": {
+      "id": "sword",
+      "name": "한손검",
+      "kind": "equipment",
+      "price": 1000,
+      "sprite": "sword",
+      "slot": "weapon",
+      "dice": [
+        1,
+        8
+      ],
+      "ap": 0,
+      "strSides": 4,
+      "apSides": 4,
+      "twoHanded": false
+    },
+    "greatsword": {
+      "id": "greatsword",
+      "name": "양손검",
+      "kind": "equipment",
+      "price": 1500,
+      "sprite": "greatsword",
+      "slot": "weapon",
+      "dice": [
+        2,
+        8
+      ],
+      "ap": -3,
+      "strSides": 5,
+      "apSides": 3,
+      "twoHanded": true
+    },
+    "cloth": {
+      "id": "cloth",
+      "name": "천갑",
+      "kind": "equipment",
+      "price": 1000,
+      "sprite": "armor",
+      "slot": "body",
+      "ac": 3,
+      "ap": 4,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "leather": {
+      "id": "leather",
+      "name": "가죽갑",
+      "kind": "equipment",
+      "price": 1000,
+      "sprite": "armor",
+      "slot": "body",
+      "ac": 2,
+      "ap": 2,
+      "dr": 1,
+      "drQuarter": 5
+    },
+    "chain": {
+      "id": "chain",
+      "name": "사슬갑",
+      "kind": "equipment",
+      "price": 1000,
+      "sprite": "armor",
+      "slot": "body",
+      "ac": 1,
+      "ap": 0,
+      "dr": 2,
+      "drQuarter": 6
+    },
+    "plate": {
+      "id": "plate",
+      "name": "판금갑",
+      "kind": "equipment",
+      "price": 1000,
+      "sprite": "armor",
+      "slot": "body",
+      "ac": 0,
+      "ap": -2,
+      "dr": 4,
+      "drQuarter": 8
+    },
+    "legs": {
+      "id": "legs",
+      "name": "하의",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "legs",
+      "slot": "legs",
+      "ac": 0,
+      "ap": 0,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "helmet": {
+      "id": "helmet",
+      "name": "투구",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "helmet",
+      "slot": "helmet",
+      "ac": 0,
+      "ap": 0,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "gloves": {
+      "id": "gloves",
+      "name": "장갑",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "gloves",
+      "slot": "gloves",
+      "ac": 0,
+      "ap": 0,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "boots": {
+      "id": "boots",
+      "name": "신발",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "boots",
+      "slot": "boots",
+      "ac": 0,
+      "ap": 0,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "shield_s": {
+      "id": "shield_s",
+      "name": "소형 방패",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "shield",
+      "slot": "shield",
+      "ac": 1,
+      "ap": 0,
+      "dr": 0,
+      "drQuarter": 4
+    },
+    "shield_m": {
+      "id": "shield_m",
+      "name": "중형 방패",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "shield",
+      "slot": "shield",
+      "ac": 2,
+      "ap": -1,
+      "dr": 1,
+      "drQuarter": 5
+    },
+    "shield_l": {
+      "id": "shield_l",
+      "name": "대형 방패",
+      "kind": "equipment",
+      "price": 500,
+      "sprite": "shield",
+      "slot": "shield",
+      "ac": 3,
+      "ap": -2,
+      "dr": 2,
+      "drQuarter": 6
+    },
+    "red": {
+      "id": "red",
+      "name": "빨간 물약",
+      "kind": "consumable",
+      "price": 50,
+      "sprite": "red"
+    },
+    "orange": {
+      "id": "orange",
+      "name": "주황 물약",
+      "kind": "consumable",
+      "price": 150,
+      "sprite": "orange"
+    },
+    "clear": {
+      "id": "clear",
+      "name": "맑은 물약",
+      "kind": "consumable",
+      "price": 300,
+      "sprite": "clear"
+    },
+    "return": {
+      "id": "return",
+      "name": "귀환 주문서",
+      "kind": "consumable",
+      "price": 100,
+      "sprite": "return"
+    },
+    "enhance_w": {
+      "id": "enhance_w",
+      "name": "무기 강화 주문서",
+      "kind": "consumable",
+      "price": 1000,
+      "sprite": "enhance_w"
+    },
+    "enhance_a": {
+      "id": "enhance_a",
+      "name": "방어구 강화 주문서",
+      "kind": "consumable",
+      "price": 500,
+      "sprite": "enhance_a"
+    }
+  },
+  "monsters": {
+    "hare": {
+      "id": "hare",
+      "name": "들토끼",
+      "baseLevel": 1,
+      "str": 2,
+      "con": 1,
+      "ap": -3,
+      "ac": 8,
+      "dr": 0,
+      "dice": [
+        1,
+        2
+      ],
+      "aggressive": false,
+      "sprite": "beast",
+      "loot": [
+        {
+          "item": "red",
+          "rate": 500,
+          "qty": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "moth": {
+      "id": "moth",
+      "name": "푸른 나방",
+      "baseLevel": 1,
+      "str": 2,
+      "con": 1,
+      "ap": 0,
+      "ac": 8,
+      "dr": 0,
+      "dice": [
+        1,
+        2
+      ],
+      "aggressive": false,
+      "sprite": "insect",
+      "loot": [
+        {
+          "item": "red",
+          "rate": 500,
+          "qty": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "rat": {
+      "id": "rat",
+      "name": "가시쥐",
+      "baseLevel": 2,
+      "str": 3,
+      "con": 1,
+      "ap": -1,
+      "ac": 8,
+      "dr": 0,
+      "dice": [
+        1,
+        3
+      ],
+      "aggressive": false,
+      "sprite": "beast",
+      "loot": [
+        {
+          "item": "red",
+          "rate": 500,
+          "qty": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "goblin": {
+      "id": "goblin",
+      "name": "이끼 고블린",
+      "baseLevel": 3,
+      "str": 4,
+      "con": 2,
+      "ap": -1,
+      "ac": 9,
+      "dr": 0,
+      "dice": [
+        1,
+        4
+      ],
+      "aggressive": true,
+      "sprite": "goblin",
+      "loot": [
+        {
+          "item": "red",
+          "rate": 500,
+          "qty": [
+            1,
+            2
+          ]
+        }
+      ]
+    },
+    "wolf": {
+      "id": "wolf",
+      "name": "안개 늑대",
+      "baseLevel": 4,
+      "str": 5,
+      "con": 2,
+      "ap": 2,
+      "ac": 9,
+      "dr": 0,
+      "dice": [
+        1,
+        4
+      ],
+      "aggressive": true,
+      "sprite": "wolf",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "orc": {
+      "id": "orc",
+      "name": "붉은엄니 전사",
+      "baseLevel": 6,
+      "str": 8,
+      "con": 2,
+      "ap": 0,
+      "ac": 8,
+      "dr": 1,
+      "dice": [
+        1,
+        6
+      ],
+      "aggressive": true,
+      "sprite": "orc",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "bones": {
+      "id": "bones",
+      "name": "묘지 해골",
+      "baseLevel": 5,
+      "str": 5,
+      "con": 2,
+      "ap": 0,
+      "ac": 9,
+      "dr": 1,
+      "dice": [
+        1,
+        4
+      ],
+      "aggressive": true,
+      "sprite": "skeleton",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "ghoul": {
+      "id": "ghoul",
+      "name": "잿빛 망자",
+      "baseLevel": 9,
+      "str": 8,
+      "con": 3,
+      "ap": -2,
+      "ac": 8,
+      "dr": 1,
+      "dice": [
+        1,
+        6
+      ],
+      "aggressive": true,
+      "sprite": "skeleton",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "bandit": {
+      "id": "bandit",
+      "name": "모래길 약탈자",
+      "baseLevel": 10,
+      "str": 9,
+      "con": 3,
+      "ap": 1,
+      "ac": 9,
+      "dr": 1,
+      "dice": [
+        1,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "orc",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "troll": {
+      "id": "troll",
+      "name": "돌가죽 트롤",
+      "baseLevel": 14,
+      "str": 12,
+      "con": 4,
+      "ap": -3,
+      "ac": 8,
+      "dr": 3,
+      "dice": [
+        1,
+        10
+      ],
+      "aggressive": true,
+      "sprite": "goblin",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "scarab": {
+      "id": "scarab",
+      "name": "수정 딱정벌레",
+      "baseLevel": 12,
+      "str": 9,
+      "con": 3,
+      "ap": 0,
+      "ac": 9,
+      "dr": 3,
+      "dice": [
+        1,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "insect",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "ant": {
+      "id": "ant",
+      "name": "수정개미 병사",
+      "baseLevel": 16,
+      "str": 11,
+      "con": 3,
+      "ap": 1,
+      "ac": 10,
+      "dr": 3,
+      "dice": [
+        1,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "insect",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "ogre": {
+      "id": "ogre",
+      "name": "황무지 거인",
+      "baseLevel": 20,
+      "str": 15,
+      "con": 4,
+      "ap": -3,
+      "ac": 8,
+      "dr": 4,
+      "dice": [
+        2,
+        6
+      ],
+      "aggressive": true,
+      "sprite": "orc",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "wraith": {
+      "id": "wraith",
+      "name": "심연 망령",
+      "baseLevel": 22,
+      "str": 14,
+      "con": 3,
+      "ap": 3,
+      "ac": 11,
+      "dr": 2,
+      "dice": [
+        2,
+        6
+      ],
+      "aggressive": true,
+      "sprite": "skeleton",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "drake": {
+      "id": "drake",
+      "name": "검은 비룡",
+      "baseLevel": 28,
+      "str": 16,
+      "con": 4,
+      "ap": 1,
+      "ac": 10,
+      "dr": 5,
+      "dice": [
+        2,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "dragon",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "golem": {
+      "id": "golem",
+      "name": "용암 골렘",
+      "baseLevel": 32,
+      "str": 18,
+      "con": 5,
+      "ap": -3,
+      "ac": 10,
+      "dr": 8,
+      "dice": [
+        2,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "golem",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_island": {
+      "id": "boss_island",
+      "name": "새벽 발톱",
+      "baseLevel": 9,
+      "str": 12,
+      "con": 4,
+      "ap": 2,
+      "ac": 11,
+      "dr": 2,
+      "dice": [
+        2,
+        4
+      ],
+      "aggressive": true,
+      "sprite": "wolf",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_crypt": {
+      "id": "boss_crypt",
+      "name": "파도묘지 수호자",
+      "baseLevel": 12,
+      "str": 14,
+      "con": 4,
+      "ap": 0,
+      "ac": 11,
+      "dr": 3,
+      "dice": [
+        2,
+        6
+      ],
+      "aggressive": true,
+      "sprite": "skeleton",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_keep": {
+      "id": "boss_keep",
+      "name": "잿빛 철왕",
+      "baseLevel": 25,
+      "str": 22,
+      "con": 6,
+      "ap": 2,
+      "ac": 12,
+      "dr": 6,
+      "dice": [
+        2,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "orc",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_ant": {
+      "id": "boss_ant",
+      "name": "수정 여왕",
+      "baseLevel": 24,
+      "str": 20,
+      "con": 6,
+      "ap": 1,
+      "ac": 12,
+      "dr": 6,
+      "dice": [
+        2,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "insect",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_wyrm": {
+      "id": "boss_wyrm",
+      "name": "폭풍 비룡",
+      "baseLevel": 35,
+      "str": 25,
+      "con": 7,
+      "ap": 2,
+      "ac": 12,
+      "dr": 8,
+      "dice": [
+        3,
+        8
+      ],
+      "aggressive": true,
+      "sprite": "dragon",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "boss_abyss": {
+      "id": "boss_abyss",
+      "name": "용암심연 파수왕",
+      "baseLevel": 44,
+      "str": 30,
+      "con": 8,
+      "ap": 2,
+      "ac": 13,
+      "dr": 10,
+      "dice": [
+        3,
+        10
+      ],
+      "aggressive": true,
+      "sprite": "golem",
+      "loot": [
+        {
+          "item": "enhance_a",
+          "rate": 40,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "regions": {
+    "START_TOWN": {
+      "id": "START_TOWN",
+      "name": "새벽섬 마을",
+      "kind": "town",
+      "bonus": 0,
+      "exits": {
+        "N": "START_FIELD",
+        "S": "WEST_TOWN"
+      },
+      "spawns": [],
+      "bosses": {},
+      "shops": {
+        "무기상": [
+          "dagger",
+          "sword",
+          "greatsword"
+        ],
+        "방어구상": [
+          "cloth",
+          "leather",
+          "legs",
+          "helmet",
+          "gloves",
+          "boots",
+          "shield_s"
+        ],
+        "잡화상": [
+          "red",
+          "orange",
+          "clear",
+          "return"
+        ],
+        "강화 상인": [
+          "enhance_w",
+          "enhance_a"
+        ]
+      },
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "START_FIELD": {
+      "id": "START_FIELD",
+      "name": "새벽섬 초원",
+      "kind": "field",
+      "bonus": 0,
+      "exits": {
+        "N": "START_DUNGEON",
+        "S": "START_TOWN"
+      },
+      "spawns": [
+        [
+          "hare",
+          "moth",
+          "rat",
+          "goblin",
+          "wolf"
+        ]
+      ],
+      "bosses": {
+        "0": "boss_island"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "START_DUNGEON": {
+      "id": "START_DUNGEON",
+      "name": "파도 지하묘지",
+      "kind": "dungeon",
+      "bonus": 3,
+      "exits": {
+        "S": "START_FIELD"
+      },
+      "spawns": [
+        [
+          "rat",
+          "bones"
+        ],
+        [
+          "bones",
+          "ghoul"
+        ]
+      ],
+      "bosses": {
+        "2": "boss_crypt"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "WEST_TOWN": {
+      "id": "WEST_TOWN",
+      "name": "돌바람 마을",
+      "kind": "town",
+      "bonus": 0,
+      "exits": {
+        "N": "START_TOWN",
+        "E": "WEST_FIELD",
+        "W": "ORC_WOODS"
+      },
+      "spawns": [],
+      "bosses": {},
+      "shops": {
+        "무기상": [
+          "dagger",
+          "sword",
+          "greatsword"
+        ],
+        "방어구상": [
+          "cloth",
+          "leather",
+          "chain",
+          "plate",
+          "legs",
+          "helmet",
+          "gloves",
+          "boots",
+          "shield_s",
+          "shield_m",
+          "shield_l"
+        ],
+        "잡화상": [
+          "red",
+          "orange",
+          "clear",
+          "return"
+        ],
+        "강화 상인": [
+          "enhance_w",
+          "enhance_a"
+        ]
+      },
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "WEST_FIELD": {
+      "id": "WEST_FIELD",
+      "name": "돌바람 들판",
+      "kind": "field",
+      "bonus": 5,
+      "exits": {
+        "N": "WEST_DUNGEON",
+        "E": "EAST_TOWN",
+        "W": "WEST_TOWN"
+      },
+      "spawns": [
+        [
+          "wolf",
+          "orc",
+          "goblin",
+          "bandit"
+        ]
+      ],
+      "bosses": {},
+      "shops": {},
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "ORC_WOODS": {
+      "id": "ORC_WOODS",
+      "name": "붉은엄니 숲",
+      "kind": "field",
+      "bonus": 8,
+      "exits": {
+        "E": "WEST_TOWN"
+      },
+      "spawns": [
+        [
+          "orc",
+          "wolf",
+          "troll"
+        ]
+      ],
+      "bosses": {},
+      "shops": {},
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "EAST_TOWN": {
+      "id": "EAST_TOWN",
+      "name": "에버린 마을",
+      "kind": "town",
+      "bonus": 0,
+      "exits": {
+        "W": "WEST_FIELD",
+        "E": "EAST_FIELD"
+      },
+      "spawns": [],
+      "bosses": {},
+      "shops": {
+        "무기상": [
+          "dagger",
+          "sword",
+          "greatsword"
+        ],
+        "방어구상": [
+          "cloth",
+          "leather",
+          "chain",
+          "plate",
+          "legs",
+          "helmet",
+          "gloves",
+          "boots",
+          "shield_s",
+          "shield_m",
+          "shield_l"
+        ],
+        "잡화상": [
+          "red",
+          "orange",
+          "clear",
+          "return"
+        ],
+        "강화 상인": [
+          "enhance_w",
+          "enhance_a"
+        ]
+      },
+      "loot": [
+        {
+          "item": "dagger",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "leather",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "EAST_FIELD": {
+      "id": "EAST_FIELD",
+      "name": "에버린 변경",
+      "kind": "field",
+      "bonus": 10,
+      "exits": {
+        "W": "EAST_TOWN",
+        "E": "DESERT"
+      },
+      "spawns": [
+        [
+          "bandit",
+          "orc",
+          "troll"
+        ]
+      ],
+      "bosses": {},
+      "shops": {},
+      "loot": [
+        {
+          "item": "sword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "chain",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "WEST_DUNGEON": {
+      "id": "WEST_DUNGEON",
+      "name": "잿빛 성채 지하",
+      "kind": "dungeon",
+      "bonus": 15,
+      "exits": {
+        "S": "WEST_FIELD"
+      },
+      "spawns": [
+        [
+          "bones",
+          "ghoul"
+        ],
+        [
+          "bones",
+          "ghoul",
+          "orc"
+        ],
+        [
+          "ghoul",
+          "troll"
+        ],
+        [
+          "troll",
+          "ghoul",
+          "bandit"
+        ],
+        [
+          "troll",
+          "ogre"
+        ],
+        [
+          "ogre",
+          "wraith"
+        ],
+        [
+          "wraith",
+          "ogre",
+          "drake"
+        ]
+      ],
+      "bosses": {
+        "7": "boss_keep"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "sword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "chain",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "DESERT": {
+      "id": "DESERT",
+      "name": "황금모래 황무지",
+      "kind": "field",
+      "bonus": 20,
+      "exits": {
+        "W": "EAST_FIELD",
+        "N": "INSECT_DUNGEON",
+        "E": "WYRM_VALLEY"
+      },
+      "spawns": [
+        [
+          "scarab",
+          "ant",
+          "ogre"
+        ]
+      ],
+      "bosses": {},
+      "shops": {},
+      "loot": [
+        {
+          "item": "sword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "chain",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "sword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "INSECT_DUNGEON": {
+      "id": "INSECT_DUNGEON",
+      "name": "수정개미 굴",
+      "kind": "dungeon",
+      "bonus": 25,
+      "exits": {
+        "S": "DESERT"
+      },
+      "spawns": [
+        [
+          "scarab",
+          "ant"
+        ],
+        [
+          "ant",
+          "scarab",
+          "ogre"
+        ],
+        [
+          "ant",
+          "ogre",
+          "wraith"
+        ]
+      ],
+      "bosses": {
+        "3": "boss_ant"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "greatsword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "plate",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "greatsword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "WYRM_VALLEY": {
+      "id": "WYRM_VALLEY",
+      "name": "비룡 골짜기",
+      "kind": "field",
+      "bonus": 30,
+      "exits": {
+        "W": "DESERT",
+        "N": "WYRM_DUNGEON"
+      },
+      "spawns": [
+        [
+          "ogre",
+          "drake",
+          "wraith"
+        ]
+      ],
+      "bosses": {
+        "0": "boss_wyrm"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "greatsword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "plate",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "greatsword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    "WYRM_DUNGEON": {
+      "id": "WYRM_DUNGEON",
+      "name": "용암심연",
+      "kind": "dungeon",
+      "bonus": 40,
+      "exits": {
+        "S": "WYRM_VALLEY"
+      },
+      "spawns": [
+        [
+          "wraith",
+          "drake"
+        ],
+        [
+          "drake",
+          "golem"
+        ],
+        [
+          "drake",
+          "golem",
+          "ogre"
+        ],
+        [
+          "golem",
+          "wraith"
+        ],
+        [
+          "golem",
+          "drake"
+        ],
+        [
+          "golem",
+          "drake",
+          "wraith"
+        ]
+      ],
+      "bosses": {
+        "6": "boss_abyss"
+      },
+      "shops": {},
+      "loot": [
+        {
+          "item": "greatsword",
+          "rate": 100,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "plate",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ],
+      "chestLoot": [
+        {
+          "item": "enhance_a",
+          "rate": 1800,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "enhance_w",
+          "rate": 900,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "red",
+          "rate": 6000,
+          "qty": [
+            1,
+            5
+          ]
+        },
+        {
+          "item": "return",
+          "rate": 3000,
+          "qty": [
+            1,
+            2
+          ]
+        },
+        {
+          "item": "greatsword",
+          "rate": 1200,
+          "qty": [
+            1,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  "commonLoot": [
+    {
+      "item": "red",
+      "rate": 2000,
+      "qty": [
+        1,
+        5
+      ]
+    },
+    {
+      "item": "orange",
+      "rate": 500,
+      "qty": [
+        1,
+        3
+      ]
+    },
+    {
+      "item": "clear",
+      "rate": 100,
+      "qty": [
+        1,
+        2
+      ]
+    },
+    {
+      "item": "return",
+      "rate": 300,
+      "qty": [
+        1,
+        3
+      ]
+    },
+    {
+      "item": "enhance_w",
+      "rate": 50,
+      "qty": [
+        1,
+        1
+      ]
+    },
+    {
+      "item": "enhance_a",
+      "rate": 100,
+      "qty": [
+        1,
+        1
+      ]
+    }
+  ],
+  "gradeLoot": {
+    "NORMAL": [],
+    "ELITE": [
+      {
+        "item": "enhance_a",
+        "rate": 50,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "RARE": [
+      {
+        "item": "enhance_w",
+        "rate": 100,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "BOSS": [
+      {
+        "item": "enhance_w",
+        "rate": 150,
+        "qty": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "clear",
+        "rate": 300,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "uniqueLoot": [
+    {
+      "item": "greatsword",
+      "rate": 500,
+      "qty": [
+        1,
+        1
+      ]
+    },
+    {
+      "item": "enhance_w",
+      "rate": 400,
+      "qty": [
+        1,
+        1
+      ]
+    }
+  ]
+}

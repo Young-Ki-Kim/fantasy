@@ -1,0 +1,12 @@
+# Codex Cloud 개발 환경
+- Repository: Young-Ki-Kim/fantasy (Private)
+- Branch: main
+- Runtime: Node.js 22, npm
+- Setup script: `bash scripts/codex-setup.sh`
+- Test: `npm test && npm run build && npm run test:e2e`
+- AGENTS.md를 읽고 GDD와 테스트를 기준으로 개발한다.
+- 환경 설정의 의존성 설치 단계에 필요한 네트워크만 사용하며, 실행 단계의 인터넷은 기본적으로 제한한다.
+- 비밀값은 불필요하다. API 키를 코드에 넣지 않는다.
+- Codex Cloud 웹 환경 설정에서 이 저장소를 선택하고 위 설정을 적용한다. 계정 환경 생성 여부는 별도로 확인한다.
+- Pages 비공개 접근 제어는 GitHub Enterprise Cloud 조직 소유 프로젝트에만 제공된다. 개인 저장소에서는 Pages를 활성화하지 않는다.
+- CI에서 빌드된 fantasy-rpg-dist 아티팩트를 인증 후 내려받아 로컬에서 실행한다.
