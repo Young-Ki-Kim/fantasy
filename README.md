@@ -43,20 +43,18 @@ npm run test:e2e
 npm run balance
 ```
 
-## GitHub 연결 및 배포 (비공개 우선)
-1. GitHub에서 새 **Private** 저장소를 만들거나 기존 비공개 프로젝트를 지정한다.
-2. 압축을 풀어 프로젝트 루트에서 git init/add/commit 후 원하는 저장소에 push한다. node_modules 제외.
-3. GitHub Actions CI는 테스트 및 빌드를 실행한다.
-4. GitHub Pages는 저장소가 Private이어도 사이트 접근 권한이 별도로 확인되어야 한다. 자신의 조직·플랜·설정에서 사이트 비공개 접근 기능이 제공되는지 공식 문서 및 Pages 설정에서 확인한다.
-5. 비공개 접근을 보장하지 못하면 Pages 공개 배포하지 않는다. 로컬에서 실행한다.
-6. 사이트 접근 제한을 확인한 경우에만 Pages Source를 GitHub Actions로 설정하고 Deploy workflow를 수동 실행한다. 인풋에 비공개 접근을 직접 확인했다는 값을 선택한다.
-
-실제 GitHub push 또는 Pages 공개 배포는 이 로컬 산출물 생성 과정에서 실행하지 않았다.
+## GitHub Pages 배포
+- 배포 사이트: https://young-ki-kim.github.io/fantasy/
+- 사용자의 공개 전환 결정에 따라 저장소와 게임 사이트는 Public이다.
+- Settings → Pages → Source: GitHub Actions
+- main 브랜치의 CI에서 단위 테스트, 빌드, 브라우저 테스트를 통과한 경우에만 dist를 GitHub Pages에 배포한다.
+- Pull Request 브랜치는 테스트만 실행한다.
+- 저장소를 다시 Private으로 전환하면 이 워크플로는 새 Pages 배포를 실행하지 않는다. 이미 게시한 사이트의 접근 상태는 별도 확인한다.
 
 ## 현재 제한
 초기 콘텐츠와 밸런스 값은 시뮬레이션/플레이테스트 전후 조정 대상. 30시간 목표는 검증되지 않았다. 초기 버전은 근접 물리/싱글플레이만 지원. 저장은 기기 및 origin 별로 유지된다. 거대한 정수의 물리적 표현 한계가 있다.
 
 Windows에서는 Python 3가 설치되어 있으면 압축 해제 후 `start-game.bat`을 더블클릭하고 안내된 주소로 접속할 수 있다. macOS/Linux에서는 `./start-game.sh` 실행.
 
-## 현재 저장소의 비공개 정책
-개인 소유 Private 저장소에서는 Pages 사이트 자체를 비공개로 게시할 수 없으므로, Pages workflow를 `docs/deployment/pages.yml.example`에 비활성 템플릿으로 보관한다. CI는 공개 사이트를 만들지 않으며 비공개 저장소의 Actions 빌드 아티팩트만 생성한다. Codex Cloud 설정은 `docs/CODEX_CLOUD.md` 참조. Git 저장소에는 소스만 커밋하며 dist는 CI에서 재생성한다.
+## Codex Cloud
+설치 환경은 `docs/CODEX_CLOUD.md` 참조. Git 저장소에는 소스만 커밋하며 dist는 CI에서 재생성한다. 자격 증명은 저장소에 넣지 않는다.
