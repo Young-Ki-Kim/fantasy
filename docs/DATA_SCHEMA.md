@@ -35,7 +35,9 @@
 | Mob | id/def/grade/lv/hp/unique |
 | MapState | id/w/h/cells/seen/pos |
 | Cell | null 또는 {kind:'MONSTER',mob}; {kind:'EXIT',dir,to}; {kind:'STAIRS',to}; {kind:'PORTAL',key}; {kind:'NPC',name}; {kind:'CHEST'} |
-| Battle | threshold/tick/pAP/mAP/queue/first/target/command |
+| Battle | threshold/tick/pAP/mAP/queue/first/target/command/stats(선택) |
+| BattleStats | dealt/received/attacks/hits/criticals/potions/healed, partial/last(선택) |
+| BattleReport | outcome(victory/death/return)/enemy/grade/lv/stats/expDelta/gold/loot/levelUps |
 | BattleAction | attack remaining, potion item, return destination |
 
 MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 셀(null 포함) 스냅샷. map 및 battle은 마을에서 null. player 위치는 MapState.pos이며 객체와 중첩 가능.
@@ -67,6 +69,7 @@ MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 �
   "settings":{"detail":false}
 }
 ```
+- Game.battleReport 및 settings.skipBattleReport는 선택 필드. 기존 v1 저장은 계속 지원하며 생략 기본값 false, 기존 전투의 미집계 통계는 부분 집계로 표시. 결과는 확인 후 제거되며 이미 지급된 보상은 다시 계산하지 않는다.
 - 고정 기본값은 balance.json 참조, 파생값 저장하지 않음.
 - 읽기 시 버전, 타입/범위, 장비 참조, 옵션, 지역·층과 맵 좌표, mob 레벨 및 HP, 큐와 명령 검사.
 - 세션 간 RNG 상태는 동일하게 복원; 슬롯 신규 복원은 신규 ID, revision 0.

@@ -113,3 +113,52 @@
   .combat-result small { font-size:10px; line-height:1.1; margin-bottom:2px; }
   .combat-result strong { font-size:13px; line-height:1.1; }
 }
+
+/* Battle results: keep confirmation visible; only a long loot list scrolls. */
+.battle-summary{display:flex;flex-direction:column;gap:10px;min-width:0;min-height:0}
+.report-heading{display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid #53634b;background:#172522;border-radius:7px;padding:10px}
+.report-heading h2{font-size:23px;color:#dfc080}
+.outcome-death .report-heading h2{color:#ff9690}
+.outcome-return .report-heading h2{color:#a5c8de}
+.report-heading .sprite.small{width:46px}
+.report-heading small{margin-top:2px}
+.report-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.report-stats>div{border:1px solid var(--line);background:#142122;border-radius:6px;display:grid;justify-items:center;padding:7px 4px;gap:2px;min-width:0;text-align:center;overflow-wrap:anywhere}
+.report-stats strong{font-size:19px;font-variant-numeric:tabular-nums}
+.report-last,.report-rewards>div{display:flex;justify-content:space-between;align-items:center;gap:6px;overflow-wrap:anywhere}
+.report-last{font-size:12px;color:var(--muted)}
+.report-rewards{display:grid;gap:4px;padding:7px 9px;background:#142122;border:1px solid var(--line);border-radius:6px}
+.report-loot{min-height:0;display:flex;flex-direction:column;gap:3px}
+.report-loot h3{margin:0}
+.report-loot-list{max-height:150px;min-height:0;overflow:auto;overscroll-behavior:contain}
+.report-drop{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:2px}
+.report-drop>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.report-drop .sprite.small{width:23px}
+.report-confirm{flex-shrink:0;width:100%}
+.report-setting{display:flex;align-items:center;gap:8px;cursor:pointer}
+@media(max-width:800px){
+ .layout>.report-center{display:flex;flex-direction:column}
+ .report-center .location{flex:0 0 auto;margin-bottom:4px}
+ .battle-summary{gap:4px}
+ .report-heading{padding:4px;gap:6px}
+ .report-heading h2{font-size:17px}
+ .report-heading .sprite.small{width:30px}
+ .report-stats{gap:3px}
+ .report-stats>div{padding:3px 2px;gap:0}
+ .report-stats small{font-size:10px;line-height:1.15}
+ .report-stats strong{font-size:14px;line-height:1.2}
+ .report-last,.report-rewards{font-size:11px}
+ .report-rewards{gap:2px;padding:4px 6px}
+ .report-loot h3{margin:0;font-size:11px}
+ .report-loot-list{max-height:clamp(30px,12dvh,104px);font-size:11px}
+ .report-drop .sprite.small{width:17px}
+ .report-confirm{margin-top:2px}
+}
+@media(max-width:800px) and (orientation:landscape) and (max-height:500px){
+ .report-center .location{display:none}
+ .report-heading .sprite.small{width:23px}
+ .report-heading h2{font-size:14px}
+ .report-stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .report-loot-list{max-height:36px}
+ .report-rewards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
