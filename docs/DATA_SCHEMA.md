@@ -33,14 +33,14 @@
 |---|---|
 | Gear | id/item/enh/str/ap/source(start,shop,drop)/locked |
 | Mob | id/def/grade/lv/hp/unique |
-| MapState | id/w/h/cells/seen/pos |
+| MapState | id/w/h/cells/seen/visited(선택)/pos |
 | Cell | null 또는 {kind:'MONSTER',mob}; {kind:'EXIT',dir,to}; {kind:'STAIRS',to}; {kind:'PORTAL',key}; {kind:'NPC',name}; {kind:'CHEST'} |
 | Battle | threshold/tick/pAP/mAP/queue/first/target/command/stats(선택) |
 | BattleStats | dealt/received/attacks/hits/criticals/potions/healed, partial/last(선택) |
 | BattleReport | outcome(victory/death/return)/enemy/grade/lv/stats/expDelta/gold/loot/levelUps |
 | BattleAction | attack remaining, potion item, return destination |
 
-MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 셀(null 포함) 스냅샷. 현재 시야 반경 2칸(맵 안에서 최대 25칸)을 갱신하고 과거 방문 기록은 유지한다. 저장 스키마 변경 없음. map 및 battle은 마을에서 null. player 위치는 MapState.pos이며 객체와 중첩 가능.
+MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 셀(null 포함) 스냅샷. 현재 시야 반경 2칸(맵 안에서 최대 25칸)을 갱신하고 과거 발견 기록은 유지한다. visited는 실제 진입/이동한 좌표의 중복 없는 인덱스 배열로, seen과 별도로 기록한다. 기존 v1 저장에서는 선택 필드이며 누락 시 현재 위치부터 기록한다. 과거 발견 기록은 보존한다. map 및 battle은 마을에서 null. player 위치는 MapState.pos이며 객체와 중첩 가능.
 
 ## 저장 DTO
 ```json

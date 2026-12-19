@@ -73,7 +73,7 @@ function eq(g:Game,id:string){const e=g.gear.find(x=>x.id===id);if(!e)throw Erro
 function removeGear(g:Game,id:string){const e=eq(g,id);if(e.locked||Object.values(g.equip).includes(id))throw Error('착용 또는 잠긴 장비');g.gear=g.gear.filter(x=>x.id!==id);return e}
 export function equipTo(g:Game,id:string){const e=eq(g,id),d=items[e.item];if(!d.slot)throw Error('착용 불가');if(d.slot==='shield'&&g.equip.weapon&&items[eq(g,g.equip.weapon).item].twoHanded)throw Error('양손 무기 착용 중');if(d.slot==='weapon'&&d.twoHanded)delete g.equip.shield;g.equip[d.slot]=id}
 export function compareGear(g:Game,id:string){const copy=structuredClone(g);equipTo(copy,id);return {before:playerStats(g),after:playerStats(copy),shieldRemoved:!!g.equip.shield&&!copy.equip.shield}}
-function move(g:Game,dir:Dir,l:Log[]){const m=g.map;if(!m)throw Error('맵 없음');const [dx,dy]=DELTA[dir],p={x:m.pos.x+dx,y:m.pos.y+dy};if(!inBounds(m,p))throw Error('맵 경계');m.pos=p;const i=idx(m,p),c=m.cells[i];reveal(m);log(l,`이동 (${p.x+1}, ${p.y+1})`,true)
+function move(g:Game,dir:Dir,l:Log[]){const m=g.map;if(!m)throw Error('맵 없음');const [dx,dy]=DELTA[dir],p={x:m.pos.x+dx,y:m.pos.y+dy};if(!inBounds(m,p))throw Error('맵 경계');m.visited??=[idx(m,m.pos)];m.pos=p;const i=idx(m,p),c=m.cells[i];reveal(m);log(l,`이동 (${p.x+1}, ${p.y+1})`,true)
  if(!c)return
  if(c.kind==='MONSTER')startBattle(g,i,l)
  if(c.kind==='PORTAL'&&!g.portals.includes(c.key)){g.portals.push(c.key);log(l,'귀환 포탈 등록')}

@@ -20,6 +20,23 @@ describe('GDD 규칙',()=>{
   expect(Object.hasOwn(m.seen,idx(m,{x:2,y:2}))).toBe(true)
   expect(Object.keys(m.seen).every(i=>Number(i)>=0&&Number(i)<m.cells.length)).toBe(true)
  })
+ it('전체 지도: 발견/방문 분리, 이동·재진입·이전 v1 저장 호환',()=>{
+  const g=fresh();enter(g,'START_FIELD',0);const m=g.map!
+  m.pos={x:10,y:10};m.seen={};m.visited=[];reveal(m)
+  const start=idx(m,m.pos),next=idx(m,{x:11,y:10})
+  expect(m.visited).toEqual([start]);expect(Object.keys(m.seen)).toHaveLength(25)
+  m.cells[next]=null;m.cells[start]=null
+  const moved=dispatch(g,{kind:'move',dir:'E'}).game
+  expect(moved.map!.visited).toEqual([start,next])
+  const back=dispatch(moved,{kind:'move',dir:'W'}).game
+  expect(back.map!.visited).toEqual([start,next]);expect(validateGame(back)).toEqual(back)
+  const invalid=structuredClone(back);invalid.map!.visited=[-1];expect(()=>validateGame(invalid)).toThrow('방문 기록')
+  const duplicate=structuredClone(back);duplicate.map!.visited=[start,start];expect(()=>validateGame(duplicate)).toThrow('방문 기록')
+  const old=structuredClone(back);delete old.map!.visited
+  const restored=validateGame(old);const seen=Object.keys(restored.map!.seen).length
+  reveal(restored.map!);expect(restored.map!.visited).toEqual([start]);expect(Object.keys(restored.map!.seen)).toHaveLength(seen)
+  enter(restored,'START_FIELD',0);expect(restored.map!.visited).toEqual([idx(restored.map!,restored.map!.pos)])
+ })
  it('RULE-01: 2D10 각 층 100조합',()=>{const expected=[[85,12,2,1],[79,15,5,1],[72,22,5,1],[72,18,7,3],[64,26,7,3],[64,21,12,3],[55,30,12,3],[55,24,15,6]];for(let f=0;f<8;f++){const totals={NORMAL:0,ELITE:0,RARE:0,BOSS:0};for(let a=1;a<=10;a++)for(let b=1;b<=10;b++)totals[gradeFrom(a+b,f)]++;expect(Object.values(totals)).toEqual(expected[f])}})
  it('RULE-02/05/06: 초기 선제 큐·행동 후 초기화',()=>{const g=battle(fresh());expect(g.battle!.queue).toEqual(['player']);expect(g.battle!.pAP).toBe(g.battle!.threshold);g.battle!.command={kind:'attack',remaining:1};advanceBattle(g,[]);expect(g.battle!.pAP).toBe(0);expect(g.battle!.tick).toBe(0)})
  it('미처리 몬스터 행동을 다음 명령에서 먼저 실행 RULE-28',()=>{const g=battle(fresh(),true);g.hp=1000;g.battle!.pAP=80;g.battle!.mAP=70;g.battle!.threshold=60;g.battle!.queue=['player','monster'];g.battle!.command={kind:'attack',remaining:1};advanceBattle(g,[]);expect(g.battle!.queue).toEqual(['monster']);expect(g.battle!.command).toBeNull();const tick=g.battle!.tick;g.battle!.command={kind:'attack',remaining:1};advanceBattle(g,[]);expect(g.battle!.mAP).toBe(0);expect(g.battle!.tick).toBe(tick)})

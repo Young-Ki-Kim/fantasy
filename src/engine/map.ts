@@ -9,7 +9,7 @@ export const idx=(m:MapState,p:Pos)=>p.y*m.w+p.x
 export const inBounds=(m:MapState,p:Pos)=>p.x>=0&&p.y>=0&&p.x<m.w&&p.y<m.h
 export const portalKey=(region:string,floor:number)=>region+':'+floor
 export const VIEW_RADIUS=2
-export function reveal(m:MapState){for(let dy=-VIEW_RADIUS;dy<=VIEW_RADIUS;dy++)for(let dx=-VIEW_RADIUS;dx<=VIEW_RADIUS;dx++){const p={x:m.pos.x+dx,y:m.pos.y+dy};if(inBounds(m,p)){const i=idx(m,p);m.seen[i]=structuredClone(m.cells[i])}}}
+export function reveal(m:MapState){const i=idx(m,m.pos);m.visited??=[];if(!m.visited.includes(i))m.visited.push(i);for(let dy=-VIEW_RADIUS;dy<=VIEW_RADIUS;dy++)for(let dx=-VIEW_RADIUS;dx<=VIEW_RADIUS;dx++){const p={x:m.pos.x+dx,y:m.pos.y+dy};if(inBounds(m,p)){const i=idx(m,p);m.seen[i]=structuredClone(m.cells[i])}}}
 export type Entry={kind:'exit',dir:Dir}|{kind:'stairs',from:number}|{kind:'portal'}
 export function makeMob(g:Game):Mob{
  const r=regions[g.region];const list=r.spawns[g.floor?g.floor-1:0];let def=pick(g,list)
@@ -24,7 +24,7 @@ export function enter(g:Game,region:string,floor:number,entry?:Entry){
  g.region=region;g.floor=floor;g.battle=null
  if(r.kind==='town'){g.map=null;return}
  const w=r.kind==='field'?B.fieldSize:B.dungeonSize
- const m:MapState={id:++g.serial,w,h:w,cells:Array(w*w).fill(null),seen:{},pos:{x:0,y:0}}
+ const m:MapState={id:++g.serial,w,h:w,cells:Array(w*w).fill(null),seen:{},visited:[],pos:{x:0,y:0}}
  const reserve=(c:Cell,allowed?:number[])=>{const pool=(allowed??m.cells.map((_,i)=>i)).filter(i=>!m.cells[i]);const i=pick(g,pool);m.cells[i]=c;return i}
  if(floor<=1)for(const d of DIRS){const to=r.exits[d];if(!to)continue;const [dx,dy]=DELTA[d];const allowed=m.cells.map((_,i)=>i).filter(i=>{const x=i%w,y=Math.floor(i/w);return dx&&dy?x===(dx===1?w-1:0)&&y===(dy===1?w-1:0):dx?x===(dx===1?w-1:0)&&y>0&&y<w-1:y===(dy===1?w-1:0)&&x>0&&x<w-1});reserve({kind:'EXIT',dir:d,to},allowed)}
  if(r.kind==='dungeon'){if(floor>1)reserve({kind:'STAIRS',to:floor-1});if(floor<r.spawns.length)reserve({kind:'STAIRS',to:floor+1})}

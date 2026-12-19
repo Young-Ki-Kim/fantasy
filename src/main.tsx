@@ -32,7 +32,128 @@ function Grid({g,disabled}:{g:Game,disabled:boolean}){
   return d?<button className={cls+' adjacent'} disabled={!valid||disabled} key={i} onClick={()=>void act({kind:'move',dir:d})} title={directionName[d]+' · '+label} aria-label={directionName[d]+' · '+label}><span className="arrow" aria-hidden="true">{arrows[d]}</span>{body}</button>:<div className={cls+' observed'} key={i} title={'관찰 전용 · '+label} aria-label={'관찰 전용 · '+label}>{body}</div>
  })}</div>
 }
-function MapView({g}:{g:Game}){const m=g.map!;const[z,setZ]=useState(18),[selected,setSelected]=useState<number|null>(null);const mapRef=useRef<HTMLDivElement>(null);const drag=useRef<{x:number,y:number,l:number,t:number}|null>(null);useEffect(()=>{const el=mapRef.current;if(!el||!window.matchMedia('(max-width:800px)').matches)return;const fit=()=>{const padding=12;const width=Math.floor((el.clientWidth-padding-(m.w-1))/m.w),height=Math.floor((window.innerHeight*.55-padding-(m.h-1))/m.h);setZ(Math.max(5,Math.min(18,width,height)))};fit();window.addEventListener('orientationchange',fit);return()=>window.removeEventListener('orientationchange',fit)},[m.w,m.h]);return <><div className="toolbar"><button onClick={()=>setZ(Math.max(window.matchMedia('(max-width:800px)').matches?5:12,z-4))}>−</button><span>{z}px · 탐험 {Object.keys(m.seen).length}/{m.cells.length}</span><button onClick={()=>setZ(Math.min(44,z+4))}>+</button></div><div className="map-scroll" ref={mapRef} onPointerDown={e=>{drag.current={x:e.clientX,y:e.clientY,l:e.currentTarget.scrollLeft,t:e.currentTarget.scrollTop}}} onPointerMove={e=>{if(drag.current&&e.buttons===1){const a=drag.current;e.currentTarget.scrollLeft=a.l+a.x-e.clientX;e.currentTarget.scrollTop=a.t+a.y-e.clientY}}} onPointerUp={()=>drag.current=null} onPointerLeave={()=>drag.current=null}><div className="whole-map" style={{gridTemplateColumns:`repeat(${m.w}, ${z}px)`}}>{m.cells.map((_,i)=>{const known=Object.hasOwn(m.seen,i),p=i===idx(m,m.pos),c=known?m.seen[i]:undefined,info=cellInfo(c);return <button key={i} className={'map-cell '+(p?'you':!known?'unknown':info.grade?'grade-'+info.grade:'known')+' '+(selected===i?'chosen':'')} style={{width:z,height:z,fontSize:Math.max(5,Math.min(12,z-2))}} onClick={()=>setSelected(i)} title={p?'플레이어':known?info.name:'미확인'}>{p?'P':known?info.icon:'?'}</button>})}</div></div>{selected!==null&&<p className="muted">({selected%m.w+1}, {Math.floor(selected/m.w)+1}) · {Object.hasOwn(m.seen,selected)?cellInfo(m.seen[selected]).name+' '+cellInfo(m.seen[selected]).sub:'미확인'}</p>}<p className="muted">P 플레이어 · M 몬스터 · E 출입구 · S 계단 · T 포탈 · C 상자</p></>}
+const MAP_CELL=20,MAP_GAP=2,MAP_STEP=MAP_CELL+MAP_GAP,MAP_MAX_SCALE=2.4
+const mapSymbols:Record<Cell['kind'],string>={MONSTER:'⚔︎',CHEST:'',EXIT:'↗',STAIRS:'≋',PORTAL:'◉',NPC:'◆'}
+const mapCellLabel=(m:NonNullable<Game['map']>,i:number,visited:Set<number>)=>{
+ const current=i===idx(m,m.pos),known=Object.hasOwn(m.seen,i),info=known?cellInfo(m.seen[i]):null
+ return `(${i%m.w+1}, ${Math.floor(i/m.w)+1}) · ${current?'현재 위치':!known?'미탐험':visited.has(i)?'방문 완료':'발견 · 방문 기록 없음'}${info?' · '+info.name+(info.sub?' '+info.sub:'')+(info.grade?' · '+grades[info.grade]:''):''}`
+}
+const MapGrid=React.memo(function MapGrid({m,selected,onSelect}:{m:NonNullable<Game['map']>,selected:number,onSelect:(i:number)=>void}){
+ const current=idx(m,m.pos),visited=new Set(m.visited??[current])
+ const l=Math.max(0,m.pos.x-VIEW_RADIUS),t=Math.max(0,m.pos.y-VIEW_RADIUS)
+ const r=Math.min(m.w-1,m.pos.x+VIEW_RADIUS),b=Math.min(m.h-1,m.pos.y+VIEW_RADIUS)
+ return <div className="whole-map" style={{gridTemplateColumns:`repeat(${m.w}, ${MAP_CELL}px)`}}>
+  {Array.from({length:m.w*m.h},(_,i)=>{
+   const known=Object.hasOwn(m.seen,i),p=i===current,c=known?m.seen[i]:null,grade=c?.kind==='MONSTER'?c.mob.grade:undefined
+   const cls='map-cell '+(p?'you':!known?'unknown':visited.has(i)?'visited':'discovered')+(!p&&c?' map-'+c.kind.toLowerCase():'')+(selected===i?' chosen':'')
+   const label=mapCellLabel(m,i,visited)
+   return <button key={i} type="button" data-cell={i} className={cls} title={label} aria-label={label} aria-pressed={selected===i} aria-current={p?'location':undefined} tabIndex={selected===i?0:-1} onClick={()=>onSelect(i)}>
+    {p?<span aria-hidden="true">●</span>:c?.kind==='CHEST'?<Sprite id="chest" fallback="▣"/>:c?<span aria-hidden="true">{mapSymbols[c.kind]}</span>:null}
+    {!p&&grade&&<i className={'map-grade grade-'+grade} aria-hidden="true"/>}
+   </button>
+  })}
+  <div className="map-vision" aria-hidden="true" style={{left:l*MAP_STEP-1,top:t*MAP_STEP-1,width:(r-l+1)*MAP_STEP,height:(b-t+1)*MAP_STEP}}/>
+ </div>
+})
+type MapPoint={x:number,y:number}
+type MapCamera=MapPoint&{scale:number}
+function MapView({g}:{g:Game}){
+ const m=g.map!,current=idx(m,m.pos)
+ const viewport=useRef<HTMLDivElement>(null),size=useRef({w:0,h:0})
+ const camera=useRef<MapCamera>({x:0,y:0,scale:1.1}),[view,setView]=useState(camera.current)
+ const [selected,setSelected]=useState(current)
+ const points=useRef(new Map<number,MapPoint>()),origin=useRef<MapPoint|null>(null),moved=useRef(false)
+ const mapW=m.w*MAP_STEP-MAP_GAP,mapH=m.h*MAP_STEP-MAP_GAP
+ const fitScale=()=>Math.min(MAP_MAX_SCALE,Math.max(.05,Math.min((size.current.w-8)/mapW,(size.current.h-8)/mapH)))
+ const clamp=(n:number,min:number,max:number)=>Math.min(max,Math.max(min,n))
+ function update(next:MapCamera){
+  const {w,h}=size.current,s=next.scale
+  const bounded={scale:s,x:clamp(next.x,w/2-(mapW-MAP_CELL/2)*s,w/2-MAP_CELL/2*s),y:clamp(next.y,h/2-(mapH-MAP_CELL/2)*s,h/2-MAP_CELL/2*s)}
+  camera.current=bounded;setView(bounded)
+ }
+ function centerOn(i:number,scale=camera.current.scale){
+  update({scale,x:size.current.w/2-(i%m.w*MAP_STEP+MAP_CELL/2)*scale,y:size.current.h/2-(Math.floor(i/m.w)*MAP_STEP+MAP_CELL/2)*scale})
+ }
+ function fit(){
+  const s=fitScale();update({scale:s,x:(size.current.w-mapW*s)/2,y:(size.current.h-mapH*s)/2})
+ }
+ function zoom(factor:number,at?:MapPoint,nextAt?:MapPoint){
+  const c=camera.current,p=at??{x:size.current.w/2,y:size.current.h/2},q=nextAt??p
+  const scale=clamp(c.scale*factor,fitScale(),MAP_MAX_SCALE),ratio=scale/c.scale
+  update({scale,x:q.x-(p.x-c.x)*ratio,y:q.y-(p.y-c.y)*ratio})
+ }
+ React.useLayoutEffect(()=>{
+  const el=viewport.current;if(!el)return
+  let first=true
+  const resize=()=>{
+   const before=size.current,c=camera.current,w=el.clientWidth,h=el.clientHeight
+   if(!w||!h)return
+   size.current={w,h}
+   if(first){first=false;centerOn(current,Math.max(1.1,fitScale()))}
+   else{const scale=Math.max(c.scale,fitScale()),ratio=scale/c.scale;update({scale,x:w/2-(before.w/2-c.x)*ratio,y:h/2-(before.h/2-c.y)*ratio})}
+  }
+  resize()
+  const observer=new ResizeObserver(resize);observer.observe(el)
+  const wheel=(e:WheelEvent)=>{e.preventDefault();const r=el.getBoundingClientRect();zoom(Math.exp(-e.deltaY*.002),{x:e.clientX-r.left-el.clientLeft,y:e.clientY-r.top-el.clientTop})}
+  el.addEventListener('wheel',wheel,{passive:false})
+  return()=>{observer.disconnect();el.removeEventListener('wheel',wheel)}
+ },[m.id,m.w,m.h,current])
+ function point(e:React.PointerEvent<HTMLDivElement>){const r=e.currentTarget.getBoundingClientRect();return {x:e.clientX-r.left-e.currentTarget.clientLeft,y:e.clientY-r.top-e.currentTarget.clientTop}}
+ function down(e:React.PointerEvent<HTMLDivElement>){
+  if(e.button!==0||points.current.size>=2)return
+  const p=point(e);if(!points.current.size){origin.current=p;moved.current=false}
+  points.current.set(e.pointerId,p)
+  if(points.current.size===2){moved.current=true;for(const id of points.current.keys())e.currentTarget.setPointerCapture(id)}
+ }
+ function move(e:React.PointerEvent<HTMLDivElement>){
+  const prev=points.current.get(e.pointerId);if(!prev)return
+  const p=point(e),other=[...points.current.entries()].find(([id])=>id!==e.pointerId)?.[1]
+  if(other){
+   const distance=(a:MapPoint,b:MapPoint)=>Math.hypot(a.x-b.x,a.y-b.y)
+   const mid=(a:MapPoint,b:MapPoint)=>({x:(a.x+b.x)/2,y:(a.y+b.y)/2})
+   zoom(distance(p,other)/Math.max(1,distance(prev,other)),mid(prev,other),mid(p,other))
+  }else if(moved.current||origin.current&&Math.hypot(p.x-origin.current.x,p.y-origin.current.y)>5){
+   const from=moved.current?prev:origin.current!
+   moved.current=true;if(!e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.setPointerCapture(e.pointerId)
+   update({...camera.current,x:camera.current.x+p.x-from.x,y:camera.current.y+p.y-from.y})
+  }
+  points.current.set(e.pointerId,p)
+ }
+ function end(e:React.PointerEvent<HTMLDivElement>){
+  points.current.delete(e.pointerId)
+  if(e.currentTarget.hasPointerCapture(e.pointerId))e.currentTarget.releasePointerCapture(e.pointerId)
+  origin.current=[...points.current.values()][0]??null
+ }
+ const seen=Object.keys(m.seen).length,visited=new Set(m.visited??[current])
+ const title=mapCellLabel(m,selected,visited)
+ return <div className="map-view">
+  <div className="map-toolbar">
+   <div className="map-counts"><span>발견 <b>{seen}/{m.w*m.h}</b></span><span>방문 <b>{visited.size}</b></span></div>
+   <div className="map-controls">
+    <button aria-label="지도 축소" disabled={view.scale<=fitScale()+.001} onClick={()=>zoom(1/1.25)}>−</button>
+    <span className="map-scale">{Math.round(view.scale*100)}%</span>
+    <button aria-label="지도 확대" disabled={view.scale>=MAP_MAX_SCALE} onClick={()=>zoom(1.25)}>+</button>
+    <button onClick={fit}>전체 보기</button><button className="map-locate" onClick={()=>{setSelected(current);centerOn(current,Math.max(1.1,camera.current.scale))}}>⊙ 내 위치</button>
+   </div>
+  </div>
+  <div className="map-scroll" ref={viewport} aria-label="현재 지역 전체 지도 (드래그·핀치 확대/축소, 열람 전용)"
+   onPointerDown={down} onPointerMove={move} onPointerUp={end} onPointerCancel={end} onLostPointerCapture={e=>{if(e.target===e.currentTarget)end(e)}}
+   onPointerLeave={e=>{if(!e.currentTarget.hasPointerCapture(e.pointerId))end(e)}}
+   onClickCapture={e=>{if(moved.current&&e.detail!==0){e.stopPropagation();e.preventDefault()}}}
+   onKeyDown={e=>{
+    const dir:Record<string,[number,number]>={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},delta=dir[e.key]
+    if(!delta)return;e.preventDefault();const x=clamp(selected%m.w+delta[0],0,m.w-1),y=clamp(Math.floor(selected/m.w)+delta[1],0,m.h-1),i=y*m.w+x
+    setSelected(i);centerOn(i);requestAnimationFrame(()=>viewport.current?.querySelector<HTMLButtonElement>(`[data-cell="${i}"]`)?.focus({preventScroll:true}))
+   }}>
+   <div className="map-stage" style={{transform:`translate(${view.x}px,${view.y}px) scale(${view.scale})`}}><MapGrid m={m} selected={selected} onSelect={setSelected}/></div>
+  </div>
+  <div className="map-detail" aria-live="polite">{title}</div>
+  <div className="map-legend" aria-label="지도 범례">
+   <span><i className="map-swatch unknown"/>미탐험</span><span><i className="map-swatch discovered"/>발견</span><span><i className="map-swatch visited"/>방문</span><span><i className="map-swatch you"/>내 위치</span><span><i className="map-swatch vision"/>5×5 시야</span>
+   <span><i className="map-symbol map-monster">⚔︎</i>몬스터</span><span><i className="map-symbol map-chest">▣</i>보물</span><span><i className="map-symbol map-exit">↗</i>출입구</span><span><i className="map-symbol map-stairs">≋</i>계단</span><span><i className="map-symbol map-portal">◉</i>포탈</span><span><i className="map-symbol map-npc">◆</i>NPC</span>
+  </div>
+ </div>
+}
 function Inventory({g,close,onPotion}:{g:Game,close:()=>void,onPotion:(item:string)=>Promise<boolean>}){const{act,busy}=useGame();const[filter,setFilter]=useState('전체'),[query,setQuery]=useState(''),[sort,setSort]=useState('name'),[selected,setSelected]=useState<string|null>(null),[multi,setMulti]=useState<string[]>([]),[amount,setAmount]=useState(1),[enhMode,setEnhMode]=useState('one'),[target,setTarget]=useState(6),[working,setWorking]=useState(false);const stopping=useRef(false);useEffect(()=>()=>{stopping.current=true},[]);const town=regions[g.region].kind==='town',can=!g.battle&&!busy&&!working;const gear=g.gear.find(x=>x.id===selected),stack=selected?.startsWith('s:')?selected.slice(2):null;let comparison;try{if(gear)comparison=compareGear(g,gear.id)}catch{}
  const rows=g.gear.filter(x=>filter==='전체'||(filter==='무기'?items[x.item].slot==='weapon':filter==='방어구'&&items[x.item].slot!=='weapon')).filter(x=>items[x.item].name.includes(query)).sort((a,b)=>sort==='enh'?b.enh-a.enh:sort==='str'?b.str-a.str:sort==='ap'?b.ap-a.ap:items[a.item].name.localeCompare(items[b.item].name,'ko'))
  const consumables=Object.entries(g.stack).filter(([id])=>(filter==='전체'||filter==='소비')&&items[id].name.includes(query)).sort((a,b)=>sort==='qty'?b[1]-a[1]:items[a[0]].name.localeCompare(items[b[0]].name,'ko'))
@@ -81,7 +202,7 @@ function Adventure({g}:{g:Game}){const{act,logs,combat,pulse,busy,error,clear,le
  {error&&<p className="error" role="alert">{error}</p>}</main><aside className="panel log"><div className="log-head"><h2>게임 기록</h2><button onClick={()=>void act({kind:'detail',value:!g.settings.detail})}>{g.settings.detail?'상세':'간략'}</button><button onClick={clear}>지우기</button></div><div className="log-content" ref={scroll}>{!logs.length&&<p className="muted">모험을 시작하세요.</p>}{logs.filter(l=>!l.detail||g.settings.detail).reverse().map((l,i)=><div className={(l.detail?'detail-log':'')+(l.color?' grade-'+l.color:'')} key={i}>{l.text}</div>)}</div></aside></div>
  <nav className="mobile-nav"><button onClick={()=>setModal('stats')}>캐릭터</button><button disabled={!!report} onClick={()=>setModal('inventory')}>가방</button><button disabled={!g.map||!!report} onClick={()=>setModal('map')}>지도</button><button onClick={()=>setModal('settings')}>설정</button></nav>
  {levelFrom!==null&&<LevelUp g={g} from={levelFrom} onConfirm={()=>setLevelFrom(null)}/>}
- {modal&&levelFrom===null&&<div className="overlay" role="dialog" aria-modal="true"><section className="modal"><div className="modal-head"><h2>{{map:'전체 지도',inventory:'가방 및 장비',stats:'캐릭터 정보',return:'귀환 위치 선택',settings:'설정 및 저장'}[modal]}</h2><button onClick={()=>setModal(null)}>닫기</button></div>{modal==='map'&&g.map&&<MapView g={g}/>} {modal==='inventory'&&<Inventory g={g} close={()=>setModal(null)} onPotion={item=>start({kind:'potion',item})}/>} {modal==='stats'&&<StatsPanel g={g}/>} {modal==='return'&&<div className="return-list">{destinations(g).map(d=><button key={d.key} disabled={busy} onClick={()=>{setModal(null);if(b)void start({kind:'return',destination:d.key});else void act({kind:'return',destination:d.key})}}>{d.name}</button>)}</div>} {modal==='settings'&&<div className="settings"><p>자동 저장: 완료된 행동 단위 · IndexedDB</p><label className="report-setting"><input type="checkbox" checked={!!g.settings.skipBattleReport} disabled={busy} onChange={e=>void act({kind:'skipBattleReport',value:e.target.checked})}/> 전투 결과 화면 생략</label><button disabled={busy} onClick={()=>void saveSlot(g,g.revision).then(()=>alert('저장 완료')).catch(e=>alert(String(e)))}>수동 저장</button><button disabled={busy} onClick={()=>download(g)}>JSON 백업</button><button disabled={busy} onClick={leave}>캐릭터 선택으로</button></div>}</section></div>}
+ {modal&&levelFrom===null&&<div className="overlay" role="dialog" aria-modal="true"><section className={'modal'+(modal==='map'?' map-modal':'')}><div className="modal-head"><h2>{{map:'전체 지도',inventory:'가방 및 장비',stats:'캐릭터 정보',return:'귀환 위치 선택',settings:'설정 및 저장'}[modal]}</h2><button onClick={()=>setModal(null)}>닫기</button></div>{modal==='map'&&g.map&&<MapView key={g.map.id} g={g}/>} {modal==='inventory'&&<Inventory g={g} close={()=>setModal(null)} onPotion={item=>start({kind:'potion',item})}/>} {modal==='stats'&&<StatsPanel g={g}/>} {modal==='return'&&<div className="return-list">{destinations(g).map(d=><button key={d.key} disabled={busy} onClick={()=>{setModal(null);if(b)void start({kind:'return',destination:d.key});else void act({kind:'return',destination:d.key})}}>{d.name}</button>)}</div>} {modal==='settings'&&<div className="settings"><p>자동 저장: 완료된 행동 단위 · IndexedDB</p><label className="report-setting"><input type="checkbox" checked={!!g.settings.skipBattleReport} disabled={busy} onChange={e=>void act({kind:'skipBattleReport',value:e.target.checked})}/> 전투 결과 화면 생략</label><button disabled={busy} onClick={()=>void saveSlot(g,g.revision).then(()=>alert('저장 완료')).catch(e=>alert(String(e)))}>수동 저장</button><button disabled={busy} onClick={()=>download(g)}>JSON 백업</button><button disabled={busy} onClick={leave}>캐릭터 선택으로</button></div>}</section></div>}
  </div>
 }
 function App(){const g=useGame(x=>x.game);return g?<Adventure key={g.id} g={g}/>:<Start/>}
