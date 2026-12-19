@@ -5,7 +5,7 @@ import {DELTA,enter,idx,inBounds,opposite,reveal} from './map'
 import type {Actor,BattleAction,BattleReport,BattleStats,Dir,Game,Gear,Log,Loot,Mob,Result,Slot,Stats} from './types'
 export type Command=
  |{kind:'move',dir:Dir}|{kind:'exit',dir:Dir}
- |{kind:'attack',count:1|3|5}|{kind:'potion',item:string}|{kind:'return',destination:string}
+ |{kind:'attack',count:1}|{kind:'potion',item:string}|{kind:'return',destination:string}
  |{kind:'step'}|{kind:'stop'}
  |{kind:'equip',id:string}|{kind:'unequip',slot:Slot}|{kind:'enhance',id:string}
  |{kind:'buy',item:string,count:number}|{kind:'sellGear',ids:string[]}|{kind:'sellStack',item:string,count:number}
@@ -87,7 +87,7 @@ export function dispatch(state:Game,c:Command):Result{
  switch(c.kind){
  case'move':move(g,c.dir,l);break
  case'exit':if(g.map)throw Error('맵에서는 출입구 칸으로 이동하세요');regionExit(g,c.dir,l);break
- case'attack':if(![1,3,5].includes(c.count))throw Error('공격 횟수 오류');submit(g,{kind:'attack',remaining:c.count});break
+ case'attack':if(c.count!==1)throw Error('공격은 1회만 가능합니다');submit(g,{kind:'attack',remaining:1});break
  case'potion':if(!(g.stack[c.item]>0)||!B.potions[c.item as keyof typeof B.potions]||g.hp>=maxHP(g.lv,B.baseCON))throw Error('물약을 사용할 수 없습니다');if(b)submit(g,{kind:'potion',item:c.item});else potion(g,c.item,l);break
  case'return':if(!(g.stack.return>0)||!destinations(g).some(x=>x.key===c.destination))throw Error('귀환 불가');if(b)submit(g,{kind:'return',destination:c.destination});else returnTo(g,c.destination,l);break
  case'step':advanceBattle(g,l);break

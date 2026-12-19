@@ -78,8 +78,8 @@ test('combat control row remains present and result requires explicit confirmati
  for(let seed=1;seed<1000;seed++){if(resolveAttack({rng:seed},playerStats(g),monsterStats(mob)).hit){g.rng=seed;break}}
  await page.setViewportSize({width:390,height:844});await page.goto('/')
  await page.locator('input[type=file]').setInputFiles({name:'result.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(g))})
- await expect(page.locator('.combat')).toBeVisible();await expect(page.locator('.command-status')).toBeVisible()
- await page.getByRole('button',{name:'공격 ×1',exact:true}).click()
+ await expect(page.locator('.combat')).toBeVisible();await expect(page.locator('.command-status')).toBeVisible();await expect(page.locator('.attack-buttons button')).toHaveCount(1);await expect(page.getByRole('button',{name:'계속',exact:true})).toHaveCount(0);await expect(page.getByRole('button',{name:'중단',exact:true})).toHaveCount(0)
+ await page.getByRole('button',{name:'공격',exact:true}).click()
  await expect(page.getByRole('heading',{name:'전투 승리'})).toBeVisible()
  const confirm=page.getByRole('button',{name:'확인 · 탐험 계속'})
  await expect(confirm).toBeDisabled()

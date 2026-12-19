@@ -164,12 +164,10 @@
 }
 
 /* Keep the control row mounted so action queue changes never shift touch targets. */
-.command-status{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;margin:6px 0;color:var(--muted)}
+.command-status{display:flex;justify-content:center;align-items:center;min-height:18px;margin:4px 0;color:var(--muted)}
 .command-status span{min-width:0;font-size:12px;overflow-wrap:anywhere}
-.command-status button{min-height:34px;padding:4px 10px;font-size:12px}
 @media(max-width:800px){
  .command-status{gap:4px;margin:4px 0}
- .center .command-status button:not(.tile):not(.map-cell){min-height:32px;padding:3px 8px;font-size:11px}
  .command-status span{font-size:11px}
 }
 @media(max-width:800px) and (max-height:720px){
