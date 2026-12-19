@@ -16,5 +16,6 @@ export type Actor='player'|'monster'
 export type BattleAction={kind:'attack',remaining:number}|{kind:'potion',item:string}|{kind:'return',destination:string}
 export type Battle={threshold:number,tick:number,pAP:number,mAP:number,queue:Actor[],first:boolean,target:number,command:BattleAction|null}
 export type Game={version:1,id:string,name:string,revision:number,rng:number,serial:number,lv:number,exp:number,hp:number,gold:number,gear:Gear[],stack:Record<string,number>,equip:Partial<Record<Slot,string>>,region:string,floor:number,map:MapState|null,battle:Battle|null,portals:string[],settings:{detail:boolean}}
-export type Log={text:string,detail?:boolean,color?:Grade}
+export type CombatFeedback={actor:Actor,kind:'hit'|'critical'|'miss'|'heal',amount:number}
+export type Log={text:string,detail?:boolean,color?:Grade,combat?:CombatFeedback}
 export type Result={game:Game,logs:Log[]}

@@ -45,7 +45,7 @@ function victory(g:Game,l:Log[]){const m=getMob(g)!;const grade=B.grades[m.grade
 function death(g:Game,l:Log[]){const req=requiredEXP(g.lv),loss=Math.min(g.exp,Number(BigInt(req)*BigInt(B.deathLossPercent)/100n));g.exp-=loss;log(l,`사망 · EXP -${loss} · 새벽섬 마을에서 부활`);enter(g,'START_TOWN',0);g.hp=maxHP(g.lv,B.baseCON)}
 export function destinations(g:Game){return [...Object.values(regions).filter(r=>r.kind==='town').map(r=>({key:r.id+':0',name:r.name})),...g.portals.map(key=>{const [id,f]=key.split(':');return {key,name:regions[id].name+(Number(f)?' B'+f+'F':'')+' 포탈'}})]}
 function returnTo(g:Game,destination:string,l:Log[]){if(!destinations(g).some(x=>x.key===destination))throw Error('등록되지 않은 귀환 위치');const [id,f]=destination.split(':');consume(g,'return');enter(g,id,Number(f),regions[id].kind==='town'?undefined:{kind:'portal'});if(regions[id].kind==='town')g.hp=maxHP(g.lv,B.baseCON);log(l,`${regions[id].name}(으)로 귀환`)}
-function potion(g:Game,item:string,l:Log[]){const d=B.potions[item as keyof typeof B.potions];if(!d)throw Error('회복 물약이 아닙니다');const mh=maxHP(g.lv,B.baseCON);if(g.hp>=mh)throw Error('HP가 가득 찼습니다');consume(g,item);const percent=roll(g,d),amt=Math.min(mh-g.hp,Math.max(1,Number(BigInt(mh)*BigInt(percent)/100n)));g.hp+=amt;log(l,`${items[item].name} · HP +${amt}`);log(l,`회복 주사위 ${percent}%`,true)}
+function potion(g:Game,item:string,l:Log[]){const d=B.potions[item as keyof typeof B.potions];if(!d)throw Error('회복 물약이 아닙니다');const mh=maxHP(g.lv,B.baseCON);if(g.hp>=mh)throw Error('HP가 가득 찼습니다');consume(g,item);const percent=roll(g,d),amt=Math.min(mh-g.hp,Math.max(1,Number(BigInt(mh)*BigInt(percent)/100n)));g.hp+=amt;l.push({text:`${items[item].name} · HP +${amt}`,...(g.battle?{combat:{actor:'player',kind:'heal',amount:amt} as const}:{})});log(l,`회복 주사위 ${percent}%`,true)}
 function submit(g:Game,cmd:BattleAction){const b=g.battle!;if(b.command)throw Error('이미 진행 중입니다');if(b.first&&cmd.kind==='return')throw Error('비선공 몬스터와의 첫 행동으로 귀환할 수 없습니다');b.command=cmd}
 export function advanceBattle(g:Game,l:Log[]){
  const b=g.battle;if(!b?.command)throw Error('전투 명령 없음');const m=getMob(g);if(!m)throw Error('몬스터 없음')
@@ -55,12 +55,12 @@ export function advanceBattle(g:Game,l:Log[]){
  if(queue.length===2&&(b.mAP>b.pAP||b.mAP===b.pAP&&integer(g,2)===2))queue.reverse();b.queue=queue
  }
  const actor=b.queue.shift()!,cmd=b.command;if(actor==='player'){b.pAP=0;b.first=false
- if(cmd.kind==='attack'){const a=resolveAttack(g,playerStats(g),monsterStats(m));attackLog(l,'플레이어',a);m.hp=Math.max(0,m.hp-a.damage);cmd.remaining--;if(!m.hp){victory(g,l);return}if(cmd.remaining===0)b.command=null}
+ if(cmd.kind==='attack'){const a=resolveAttack(g,playerStats(g),monsterStats(m));attackLog(l,'player','플레이어',a);m.hp=Math.max(0,m.hp-a.damage);cmd.remaining--;if(!m.hp){victory(g,l);return}if(cmd.remaining===0)b.command=null}
  else if(cmd.kind==='potion'){potion(g,cmd.item,l);b.command=null}
  else{returnTo(g,cmd.destination,l);return}
- }else{b.mAP=0;const a=resolveAttack(g,monsterStats(m),playerStats(g));attackLog(l,monsters[m.def].name,a);g.hp=Math.max(0,g.hp-a.damage);if(!g.hp){death(g,l);return}}
+ }else{b.mAP=0;const a=resolveAttack(g,monsterStats(m),playerStats(g));attackLog(l,'monster',monsters[m.def].name,a);g.hp=Math.max(0,g.hp-a.damage);if(!g.hp){death(g,l);return}}
 }
-function attackLog(l:Log[],name:string,a:ReturnType<typeof resolveAttack>){log(l,`${name}: ${a.hit?(a.critical?'치명타 ':'명중 ')+a.damage+' 피해':'빗나감'}`);log(l,`D20 ${a.natural} + LV차 ${a.bonus} vs AC ${a.ac}; 무기 [${a.weapon}], STR [${a.strength}], DR 전 ${a.raw}, DR ${a.dr}`,true)}
+function attackLog(l:Log[],actor:Actor,name:string,a:ReturnType<typeof resolveAttack>){l.push({text:`${name}: ${a.hit?(a.critical?'치명타 ':'명중 ')+a.damage+' 피해':'빗나감'}`,combat:{actor,kind:a.hit?(a.critical?'critical':'hit'):'miss',amount:a.damage}});log(l,`D20 ${a.natural} + LV차 ${a.bonus} vs AC ${a.ac}; 무기 [${a.weapon}], STR [${a.strength}], DR 전 ${a.raw}, DR ${a.dr}`,true)}
 function shop(g:Game){if(regions[g.region].kind!=='town')throw Error('마을에서만 거래 가능합니다')}
 function eq(g:Game,id:string){const e=g.gear.find(x=>x.id===id);if(!e)throw Error('장비 없음');return e}
 function removeGear(g:Game,id:string){const e=eq(g,id);if(e.locked||Object.values(g.equip).includes(id))throw Error('착용 또는 잠긴 장비');g.gear=g.gear.filter(x=>x.id!==id);return e}

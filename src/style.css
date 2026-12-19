@@ -90,3 +90,26 @@
   .tile strong { font-size:10px; }
   .tile small { font-size:9px; }
 }
+
+/* Recent action outcomes use a fixed, compact two-column display. */
+.enemy-info { display:grid; justify-items:center; gap:5px; width:100%; min-width:0; }
+.enemy-info > span { color:var(--muted); font-size:12px; }
+.combat-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; width:100%; max-width:440px; }
+.combat-result { min-width:0; padding:6px 4px; background:#1d2929; border:1px solid #344542; border-radius:6px; overflow-wrap:anywhere; }
+.combat-result small { font-size:11px; margin-bottom:2px; }
+.combat-result strong { font-size:17px; line-height:1.2; font-variant-numeric:tabular-nums; }
+.result-hit { color:#ff9a91; }
+.result-critical { color:#ffc56e; }
+.result-miss,.result-waiting { color:var(--muted); }
+.result-heal { color:#70dca3; }
+@media(max-width:800px) {
+  .enemy { grid-template-columns:auto minmax(0,1fr); gap:3px 8px; align-items:center; }
+  .enemy .sprite { max-width:none; width:clamp(30px,7dvh,64px); }
+  .enemy-info { gap:2px; }
+  .enemy-info > span { font-size:10px; }
+  .enemy-info .bar-wrap { margin:0; }
+  .combat-results { grid-column:1/-1; gap:4px; }
+  .combat-result { padding:3px 2px; }
+  .combat-result small { font-size:10px; line-height:1.1; margin-bottom:2px; }
+  .combat-result strong { font-size:13px; line-height:1.1; }
+}
