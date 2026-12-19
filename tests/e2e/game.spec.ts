@@ -1,4 +1,8 @@
 import {test,expect,type Page} from '@playwright/test'
+import {newGame,startBattle,resolveAttack} from '../../src/engine/game'
+import {enter,idx} from '../../src/engine/map'
+import {monsters} from '../../src/data/catalog'
+import {playerStats,monsterStats} from '../../src/engine/stats'
 test('new slot, initial stats, field navigation, map, save and reopen',async({page})=>{
  await page.goto('/');await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('플레이 테스트');await page.getByRole('button',{name:'새 모험 시작'}).click();await expect(page.getByRole('heading',{name:'새벽섬 마을',level:1})).toBeVisible();await expect(page.locator('header')).toContainText('Lv. 1')
  await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible();await expect(page.locator('.grid .tile')).toHaveCount(9)
@@ -66,4 +70,21 @@ test('landscape mobile shows navigation and both panels without page overflow',a
  await expect(page.locator('.grid .tile')).toHaveCount(9)
  await fitsViewport(page)
  for(const selector of ['header','.center','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
+})
+
+test('combat control row remains present and result requires explicit confirmation',async({page})=>{
+ const g=newGame('결과 확인',123,'result-guard');enter(g,'START_FIELD',0);const i=idx(g.map!,g.map!.pos)
+ const mob={id:'result-guard-mob',def:'hare',grade:'NORMAL' as const,lv:monsters.hare.baseLevel,hp:1,unique:false};g.map!.cells[i]={kind:'MONSTER',mob};startBattle(g,i,[])
+ for(let seed=1;seed<1000;seed++){if(resolveAttack({rng:seed},playerStats(g),monsterStats(mob)).hit){g.rng=seed;break}}
+ await page.setViewportSize({width:390,height:844});await page.goto('/')
+ await page.locator('input[type=file]').setInputFiles({name:'result.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(g))})
+ await expect(page.locator('.combat')).toBeVisible();await expect(page.locator('.command-status')).toBeVisible()
+ await page.getByRole('button',{name:'공격 ×1',exact:true}).click()
+ await expect(page.getByRole('heading',{name:'전투 승리'})).toBeVisible()
+ const confirm=page.getByRole('button',{name:'확인 · 탐험 계속'})
+ await expect(confirm).toBeDisabled()
+ await expect(confirm).toBeEnabled()
+ await expect(page.locator('.battle-summary')).toBeVisible()
+ await expect(page.locator('.grid')).toHaveCount(0)
+ await confirm.click();await expect(page.locator('.grid')).toBeVisible()
 })
