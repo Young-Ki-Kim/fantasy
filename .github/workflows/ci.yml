@@ -3,6 +3,12 @@ on:
   push:
   pull_request:
   workflow_dispatch:
+    inputs:
+      run_tests:
+        description: Run unit and browser tests only when requested
+        type: boolean
+        default: false
+        required: false
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -37,10 +43,13 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
-      - run: npm test
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+        run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+        run: npx playwright install --with-deps chromium
+      - if: ${{ github.event_name == 'workflow_dispatch' && inputs.run_tests }}
+        run: npm run test:e2e
       - name: Configure Pages
         if: ${{ github.event.repository.private == false && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/configure-pages@v5

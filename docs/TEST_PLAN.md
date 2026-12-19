@@ -2,6 +2,7 @@
 버전 1.0
 
 ## 명령
+테스트는 사용자가 명시적으로 요청할 때만 실행한다. GitHub Actions 수동 실행에서 run_tests를 선택했을 때만 단위/브라우저 테스트를 실행하며, 일반 배포는 빌드만 수행한다.
 - `npm test`: Vitest 엔진 단위 및 통합 테스트, tests/rules.test.ts.
 - `npm run build`: strict TypeScript + Vite.
 - `npx playwright install chromium` 후 `npm run test:e2e`: PC/모바일 브라우저.

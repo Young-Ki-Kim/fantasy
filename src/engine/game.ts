@@ -46,7 +46,7 @@ function death(g:Game,l:Log[]){const req=requiredEXP(g.lv),loss=Math.min(g.exp,N
 export function destinations(g:Game){return [...Object.values(regions).filter(r=>r.kind==='town').map(r=>({key:r.id+':0',name:r.name})),...g.portals.map(key=>{const [id,f]=key.split(':');return {key,name:regions[id].name+(Number(f)?' B'+f+'F':'')+' 포탈'}})]}
 function returnTo(g:Game,destination:string,l:Log[]){if(!destinations(g).some(x=>x.key===destination))throw Error('등록되지 않은 귀환 위치');const [id,f]=destination.split(':');consume(g,'return');enter(g,id,Number(f),regions[id].kind==='town'?undefined:{kind:'portal'});if(regions[id].kind==='town')g.hp=maxHP(g.lv,B.baseCON);log(l,`${regions[id].name}(으)로 귀환`)}
 function potion(g:Game,item:string,l:Log[]){const d=B.potions[item as keyof typeof B.potions];if(!d)throw Error('회복 물약이 아닙니다');const mh=maxHP(g.lv,B.baseCON);if(g.hp>=mh)throw Error('HP가 가득 찼습니다');consume(g,item);const percent=roll(g,d),amt=Math.min(mh-g.hp,Math.max(1,Number(BigInt(mh)*BigInt(percent)/100n)));g.hp+=amt;log(l,`${items[item].name} · HP +${amt}`);log(l,`회복 주사위 ${percent}%`,true)}
-function submit(g:Game,cmd:BattleAction){const b=g.battle!;if(b.command)throw Error('이미 진행 중입니다');if(b.first&&cmd.kind!=='attack')throw Error('비선공 몬스터의 첫 행동은 공격입니다');b.command=cmd}
+function submit(g:Game,cmd:BattleAction){const b=g.battle!;if(b.command)throw Error('이미 진행 중입니다');if(b.first&&cmd.kind==='return')throw Error('비선공 몬스터와의 첫 행동으로 귀환할 수 없습니다');b.command=cmd}
 export function advanceBattle(g:Game,l:Log[]){
  const b=g.battle;if(!b?.command)throw Error('전투 명령 없음');const m=getMob(g);if(!m)throw Error('몬스터 없음')
  // Existing queued action must be processed before another tick is rolled.
