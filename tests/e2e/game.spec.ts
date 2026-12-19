@@ -5,7 +5,7 @@ import {monsters} from '../../src/data/catalog'
 import {playerStats,monsterStats} from '../../src/engine/stats'
 test('new slot, initial stats, field navigation, map, save and reopen',async({page})=>{
  await page.goto('/');await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('플레이 테스트');await page.getByRole('button',{name:'새 모험 시작'}).click();await expect(page.getByRole('heading',{name:'새벽섬 마을',level:1})).toBeVisible();await expect(page.locator('header')).toContainText('Lv. 1')
- await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible();await expect(page.locator('.grid .tile')).toHaveCount(9)
+ await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible();await expect(page.locator('.grid .tile')).toHaveCount(25);await expect(page.locator('.grid button.adjacent')).toHaveCount(8);await expect(page.locator('.grid .observed')).toHaveCount(16);await expect(page.locator('.grid .observed button')).toHaveCount(0)
  await page.getByRole('button',{name:'전체 지도',exact:true}).click();await expect(page.locator('.map-cell')).toHaveCount(900);await page.locator('.modal-head button').click()
  await page.reload();await expect(page.getByRole('heading',{name:'새벽섬 연대기'})).toBeVisible();await page.getByRole('button',{name:/플레이 테스트/}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible()
 })
@@ -42,7 +42,7 @@ for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,
   await visibleWithinScreen(page,'.mobile-nav')
   await visibleWithinScreen(page,'.center .shop-actions:last-child')
   await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
-  await expect(page.locator('.grid .tile')).toHaveCount(9)
+  await expect(page.locator('.grid .tile')).toHaveCount(25);await expect(page.locator('.grid button.adjacent')).toHaveCount(8);await expect(page.locator('.grid .observed')).toHaveCount(16);await expect(page.locator('.grid .observed button')).toHaveCount(0)
   await fitsViewport(page)
   for(const selector of ['header','.grid','.local-actions','.potions','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
   expect(await page.locator('.center').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
@@ -67,9 +67,9 @@ test('landscape mobile shows navigation and both panels without page overflow',a
  await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('가로')
  await page.getByRole('button',{name:'새 모험 시작'}).click()
  await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
- await expect(page.locator('.grid .tile')).toHaveCount(9)
+ await expect(page.locator('.grid .tile')).toHaveCount(25);await expect(page.locator('.grid button.adjacent')).toHaveCount(8);await expect(page.locator('.grid .observed')).toHaveCount(16);await expect(page.locator('.grid .observed button')).toHaveCount(0)
  await fitsViewport(page)
- for(const selector of ['header','.center','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
+ for(const selector of ['header','.center','.grid','.local-actions','.potions','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
 })
 
 test('combat control row remains present and result requires explicit confirmation',async({page})=>{

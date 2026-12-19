@@ -40,7 +40,7 @@
 | BattleReport | outcome(victory/death/return)/enemy/grade/lv/stats/expDelta/gold/loot/levelUps |
 | BattleAction | attack remaining, potion item, return destination |
 
-MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 셀(null 포함) 스냅샷. map 및 battle은 마을에서 null. player 위치는 MapState.pos이며 객체와 중첩 가능.
+MapState.cells는 row-major 길이 w×h. seen은 탐색 인덱스→마지막 셀(null 포함) 스냅샷. 현재 시야 반경 2칸(맵 안에서 최대 25칸)을 갱신하고 과거 방문 기록은 유지한다. 저장 스키마 변경 없음. map 및 battle은 마을에서 null. player 위치는 MapState.pos이며 객체와 중첩 가능.
 
 ## 저장 DTO
 ```json

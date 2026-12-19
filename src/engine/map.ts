@@ -8,7 +8,8 @@ export const opposite=(d:Dir)=>DIRS[(DIRS.indexOf(d)+4)%8]
 export const idx=(m:MapState,p:Pos)=>p.y*m.w+p.x
 export const inBounds=(m:MapState,p:Pos)=>p.x>=0&&p.y>=0&&p.x<m.w&&p.y<m.h
 export const portalKey=(region:string,floor:number)=>region+':'+floor
-export function reveal(m:MapState){for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const p={x:m.pos.x+dx,y:m.pos.y+dy};if(inBounds(m,p)){const i=idx(m,p);m.seen[i]=structuredClone(m.cells[i])}}}
+export const VIEW_RADIUS=2
+export function reveal(m:MapState){for(let dy=-VIEW_RADIUS;dy<=VIEW_RADIUS;dy++)for(let dx=-VIEW_RADIUS;dx<=VIEW_RADIUS;dx++){const p={x:m.pos.x+dx,y:m.pos.y+dy};if(inBounds(m,p)){const i=idx(m,p);m.seen[i]=structuredClone(m.cells[i])}}}
 export type Entry={kind:'exit',dir:Dir}|{kind:'stairs',from:number}|{kind:'portal'}
 export function makeMob(g:Game):Mob{
  const r=regions[g.region];const list=r.spawns[g.floor?g.floor-1:0];let def=pick(g,list)
