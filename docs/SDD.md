@@ -149,17 +149,20 @@ IndexedDB transaction 중 같은 슬롯의 현재 revision을 비교한다. 다�
 ### 7.1 전투 생성
 - move로 몬스터 타일 진입 → 대상 인덱스 고정 및 threshold = 40+3D20.
 - 선공: 양측 AP0, queue 빈 배열. 비선공: 플레이어 AP threshold 및 queue=[player], 몬스터 AP0, first=true.
-- 사용자가 명령할 때까지 정지. 비선공 첫 행동은 공격 또는 물약을 선택할 수 있으며 귀환은 첫 행동에 제한한다.
+- 자동 AP 누적 및 몬스터 행동을 시작하며, 플레이어가 큐의 첫 개체일 때만 명령 대기. 비선공 첫 행동은 공격 또는 물약을 선택할 수 있으며 귀환은 첫 행동에 제한한다.
 - 현재 몬스터 HP는 map 셀에 단일 저장한다. 전투 상태는 해당 셀 참조만 저장하며 HP 중복 저장하지 않는다.
 
 ### 7.2 AP step
 ```text
-while queue empty:
+if queue empty:
     tick += 1
     pAP += max(1, roll(1D20) + player AP bonus)
     mAP += max(1, roll(1D20) + monster AP bonus)
     queue = all actors with AP >= threshold
     order descending AP; resolve exact tie once by random draw
+    return (show AP for one frame)
+if queue[0] == player and command is null:
+    wait for player input
 actor = queue.shift()
 actor AP = 0
 resolve actor action
@@ -169,7 +172,7 @@ else if player's command exhausted:
     command = null
 preserve remaining queue and both AP
 ```
-큐를 재정렬하는 것은 새 Tick 생성 시에만 실행한다. 같은 Tick 이미 확정한 동점 판정은 다시 굴리지 않는다. step은 안정적 행동 경계마다 커밋되며 각 새 Tick 계산은 해당 행동 트랜잭션의 일부다.
+큐를 재정렬하는 것은 새 Tick 생성 시에만 실행한다. 같은 Tick 이미 확정한 동점 판정은 다시 굴리지 않는다. 각 Tick과 각 행동은 개별 원자적 step으로 저장한다.
 
 ### 7.3 명중과 피해
 ```text
@@ -187,10 +190,10 @@ else:
 실패 시 피해 주사위는 굴리지 않는다. 주사위 값, 보정, DR 전후 값은 상세 로그에 남긴다. 몬스터도 공격 엔진 동일 적용.
 
 ### 7.4 단일 행동
-- 사용자 attack count 1 저장. UI 스케줄러는 명령 active일 때 `step`마다 큐가 없으면 실제 Tick 1회와 큐 확정을 처리하고, 큐가 있으면 행동 1회를 처리한다. 각 step 단위 저장. Tick 표시 150ms, 준비 행동 350ms 간격은 UI 연출이며 AP 규칙과 RNG 순서는 유지한다.
+- 사용자 attack count 1 저장. UI 스케줄러는 플레이어 입력 대기가 아닐 때 자동으로 `step`마다 큐가 없으면 실제 Tick 1회와 큐 확정을 처리하고, 큐가 있으면 행동 1회를 처리한다. 각 step 단위 저장. Tick 표시 150ms, 준비 행동 350ms, 행동 결과 후 650ms 간격은 UI 연출이며 AP 규칙과 RNG 순서는 유지한다.
 - 플레이어 공격 시도마다 remaining−1. miss도 계산, 몬스터 행동은 계산 제외.
 - 중단/계속 UI는 제거한다. 내부 stop 명령은 저장 복원 시 미완료 명령 취소에 사용하며 큐와 AP는 유지.
-- 저장 후 새로 열거나 JSON을 복원하면 미완료 명령만 취소하고 자동 진행 없이 새 명령을 기다린다.
+- 저장 후 새로 열거나 JSON을 복원하면 미완료 명령만 취소한다. 플레이어 차례가 아니면 자동 진행하고, 플레이어 차례라면 새 명령을 기다린다. 메뉴가 열려 있는 동안은 UI 스케줄러를 정지한다.
 - 물약/귀환은 한 번 사용 명령. 자신의 행동 전 죽으면 소모 없이 취소한다.
 - 별도 자동 물약, 자동 탐색, 오프라인 진행은 없다.
 
