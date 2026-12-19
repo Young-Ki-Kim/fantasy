@@ -1,100 +1,22 @@
 {
   "items": {
-    "dagger": {
-      "id": "dagger",
-      "name": "단검",
-      "kind": "equipment",
-      "price": 500,
-      "sprite": "dagger",
-      "slot": "weapon",
-      "dice": [
-        1,
-        4
-      ],
-      "ap": 3,
-      "strSides": 3,
-      "apSides": 5,
-      "twoHanded": false
-    },
     "sword": {
       "id": "sword",
-      "name": "한손검",
+      "name": "검",
       "kind": "equipment",
       "price": 1000,
       "sprite": "sword",
       "slot": "weapon",
-      "dice": [
-        1,
-        8
-      ],
-      "ap": 0,
-      "strSides": 4,
-      "apSides": 4,
-      "twoHanded": false
-    },
-    "greatsword": {
-      "id": "greatsword",
-      "name": "양손검",
-      "kind": "equipment",
-      "price": 1500,
-      "sprite": "greatsword",
-      "slot": "weapon",
-      "dice": [
-        2,
-        8
-      ],
-      "ap": -3,
-      "strSides": 5,
-      "apSides": 3,
-      "twoHanded": true
+      "atk": 1
     },
     "cloth": {
       "id": "cloth",
-      "name": "천갑",
+      "name": "상의",
       "kind": "equipment",
       "price": 1000,
       "sprite": "armor",
       "slot": "body",
-      "ac": 3,
-      "ap": 4,
-      "dr": 0,
-      "drQuarter": 4
-    },
-    "leather": {
-      "id": "leather",
-      "name": "가죽갑",
-      "kind": "equipment",
-      "price": 1000,
-      "sprite": "armor",
-      "slot": "body",
-      "ac": 2,
-      "ap": 2,
-      "dr": 1,
-      "drQuarter": 5
-    },
-    "chain": {
-      "id": "chain",
-      "name": "사슬갑",
-      "kind": "equipment",
-      "price": 1000,
-      "sprite": "armor",
-      "slot": "body",
-      "ac": 1,
-      "ap": 0,
-      "dr": 2,
-      "drQuarter": 6
-    },
-    "plate": {
-      "id": "plate",
-      "name": "판금갑",
-      "kind": "equipment",
-      "price": 1000,
-      "sprite": "armor",
-      "slot": "body",
-      "ac": 0,
-      "ap": -2,
-      "dr": 4,
-      "drQuarter": 8
+      "def": 0
     },
     "legs": {
       "id": "legs",
@@ -103,10 +25,7 @@
       "price": 500,
       "sprite": "legs",
       "slot": "legs",
-      "ac": 0,
-      "ap": 0,
-      "dr": 0,
-      "drQuarter": 4
+      "def": 0
     },
     "helmet": {
       "id": "helmet",
@@ -115,10 +34,7 @@
       "price": 500,
       "sprite": "helmet",
       "slot": "helmet",
-      "ac": 0,
-      "ap": 0,
-      "dr": 0,
-      "drQuarter": 4
+      "def": 0
     },
     "gloves": {
       "id": "gloves",
@@ -127,10 +43,7 @@
       "price": 500,
       "sprite": "gloves",
       "slot": "gloves",
-      "ac": 0,
-      "ap": 0,
-      "dr": 0,
-      "drQuarter": 4
+      "def": 0
     },
     "boots": {
       "id": "boots",
@@ -139,67 +52,14 @@
       "price": 500,
       "sprite": "boots",
       "slot": "boots",
-      "ac": 0,
-      "ap": 0,
-      "dr": 0,
-      "drQuarter": 4
-    },
-    "shield_s": {
-      "id": "shield_s",
-      "name": "소형 방패",
-      "kind": "equipment",
-      "price": 500,
-      "sprite": "shield",
-      "slot": "shield",
-      "ac": 1,
-      "ap": 0,
-      "dr": 0,
-      "drQuarter": 4
-    },
-    "shield_m": {
-      "id": "shield_m",
-      "name": "중형 방패",
-      "kind": "equipment",
-      "price": 500,
-      "sprite": "shield",
-      "slot": "shield",
-      "ac": 2,
-      "ap": -1,
-      "dr": 1,
-      "drQuarter": 5
-    },
-    "shield_l": {
-      "id": "shield_l",
-      "name": "대형 방패",
-      "kind": "equipment",
-      "price": 500,
-      "sprite": "shield",
-      "slot": "shield",
-      "ac": 3,
-      "ap": -2,
-      "dr": 2,
-      "drQuarter": 6
+      "def": 0
     },
     "red": {
       "id": "red",
-      "name": "빨간 물약",
+      "name": "HP 회복 물약",
       "kind": "consumable",
       "price": 50,
       "sprite": "red"
-    },
-    "orange": {
-      "id": "orange",
-      "name": "주황 물약",
-      "kind": "consumable",
-      "price": 150,
-      "sprite": "orange"
-    },
-    "clear": {
-      "id": "clear",
-      "name": "맑은 물약",
-      "kind": "consumable",
-      "price": 300,
-      "sprite": "clear"
     },
     "return": {
       "id": "return",
@@ -207,20 +67,6 @@
       "kind": "consumable",
       "price": 100,
       "sprite": "return"
-    },
-    "enhance_w": {
-      "id": "enhance_w",
-      "name": "무기 강화 주문서",
-      "kind": "consumable",
-      "price": 1000,
-      "sprite": "enhance_w"
-    },
-    "enhance_a": {
-      "id": "enhance_a",
-      "name": "방어구 강화 주문서",
-      "kind": "consumable",
-      "price": 500,
-      "sprite": "enhance_a"
     }
   },
   "monsters": {
@@ -228,16 +74,6 @@
       "id": "hare",
       "name": "들토끼",
       "baseLevel": 1,
-      "str": 2,
-      "con": 1,
-      "ap": -3,
-      "ac": 8,
-      "dr": 0,
-      "dice": [
-        1,
-        2
-      ],
-      "aggressive": false,
       "sprite": "beast",
       "loot": [
         {
@@ -248,22 +84,13 @@
             2
           ]
         }
-      ]
+      ],
+      "type": "evasion"
     },
     "moth": {
       "id": "moth",
       "name": "푸른 나방",
       "baseLevel": 1,
-      "str": 2,
-      "con": 1,
-      "ap": 0,
-      "ac": 8,
-      "dr": 0,
-      "dice": [
-        1,
-        2
-      ],
-      "aggressive": false,
       "sprite": "insect",
       "loot": [
         {
@@ -274,22 +101,13 @@
             2
           ]
         }
-      ]
+      ],
+      "type": "accuracy"
     },
     "rat": {
       "id": "rat",
       "name": "가시쥐",
       "baseLevel": 2,
-      "str": 3,
-      "con": 1,
-      "ap": -1,
-      "ac": 8,
-      "dr": 0,
-      "dice": [
-        1,
-        3
-      ],
-      "aggressive": false,
       "sprite": "beast",
       "loot": [
         {
@@ -300,22 +118,13 @@
             2
           ]
         }
-      ]
+      ],
+      "type": "evasion"
     },
     "goblin": {
       "id": "goblin",
       "name": "이끼 고블린",
       "baseLevel": 3,
-      "str": 4,
-      "con": 2,
-      "ap": -1,
-      "ac": 9,
-      "dr": 0,
-      "dice": [
-        1,
-        4
-      ],
-      "aggressive": true,
       "sprite": "goblin",
       "loot": [
         {
@@ -326,475 +135,152 @@
             2
           ]
         }
-      ]
+      ],
+      "type": "health"
     },
     "wolf": {
       "id": "wolf",
       "name": "안개 늑대",
       "baseLevel": 4,
-      "str": 5,
-      "con": 2,
-      "ap": 2,
-      "ac": 9,
-      "dr": 0,
-      "dice": [
-        1,
-        4
-      ],
-      "aggressive": true,
       "sprite": "wolf",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "evasion"
     },
     "orc": {
       "id": "orc",
       "name": "붉은엄니 전사",
       "baseLevel": 6,
-      "str": 8,
-      "con": 2,
-      "ap": 0,
-      "ac": 8,
-      "dr": 1,
-      "dice": [
-        1,
-        6
-      ],
-      "aggressive": true,
       "sprite": "orc",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "bones": {
       "id": "bones",
       "name": "묘지 해골",
       "baseLevel": 5,
-      "str": 5,
-      "con": 2,
-      "ap": 0,
-      "ac": 9,
-      "dr": 1,
-      "dice": [
-        1,
-        4
-      ],
-      "aggressive": true,
       "sprite": "skeleton",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "balanced"
     },
     "ghoul": {
       "id": "ghoul",
       "name": "잿빛 망자",
       "baseLevel": 9,
-      "str": 8,
-      "con": 3,
-      "ap": -2,
-      "ac": 8,
-      "dr": 1,
-      "dice": [
-        1,
-        6
-      ],
-      "aggressive": true,
       "sprite": "skeleton",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "balanced"
     },
     "bandit": {
       "id": "bandit",
       "name": "모래길 약탈자",
       "baseLevel": 10,
-      "str": 9,
-      "con": 3,
-      "ap": 1,
-      "ac": 9,
-      "dr": 1,
-      "dice": [
-        1,
-        8
-      ],
-      "aggressive": true,
       "sprite": "orc",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "troll": {
       "id": "troll",
       "name": "돌가죽 트롤",
       "baseLevel": 14,
-      "str": 12,
-      "con": 4,
-      "ap": -3,
-      "ac": 8,
-      "dr": 3,
-      "dice": [
-        1,
-        10
-      ],
-      "aggressive": true,
       "sprite": "goblin",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "health"
     },
     "scarab": {
       "id": "scarab",
       "name": "수정 딱정벌레",
       "baseLevel": 12,
-      "str": 9,
-      "con": 3,
-      "ap": 0,
-      "ac": 9,
-      "dr": 3,
-      "dice": [
-        1,
-        8
-      ],
-      "aggressive": true,
       "sprite": "insect",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "accuracy"
     },
     "ant": {
       "id": "ant",
       "name": "수정개미 병사",
       "baseLevel": 16,
-      "str": 11,
-      "con": 3,
-      "ap": 1,
-      "ac": 10,
-      "dr": 3,
-      "dice": [
-        1,
-        8
-      ],
-      "aggressive": true,
       "sprite": "insect",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "accuracy"
     },
     "ogre": {
       "id": "ogre",
       "name": "황무지 거인",
       "baseLevel": 20,
-      "str": 15,
-      "con": 4,
-      "ap": -3,
-      "ac": 8,
-      "dr": 4,
-      "dice": [
-        2,
-        6
-      ],
-      "aggressive": true,
       "sprite": "orc",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "wraith": {
       "id": "wraith",
       "name": "심연 망령",
       "baseLevel": 22,
-      "str": 14,
-      "con": 3,
-      "ap": 3,
-      "ac": 11,
-      "dr": 2,
-      "dice": [
-        2,
-        6
-      ],
-      "aggressive": true,
       "sprite": "skeleton",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "balanced"
     },
     "drake": {
       "id": "drake",
       "name": "검은 비룡",
       "baseLevel": 28,
-      "str": 16,
-      "con": 4,
-      "ap": 1,
-      "ac": 10,
-      "dr": 5,
-      "dice": [
-        2,
-        8
-      ],
-      "aggressive": true,
       "sprite": "dragon",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "golem": {
       "id": "golem",
       "name": "용암 골렘",
       "baseLevel": 32,
-      "str": 18,
-      "con": 5,
-      "ap": -3,
-      "ac": 10,
-      "dr": 8,
-      "dice": [
-        2,
-        8
-      ],
-      "aggressive": true,
       "sprite": "golem",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "health"
     },
     "boss_island": {
       "id": "boss_island",
       "name": "새벽 발톱",
       "baseLevel": 9,
-      "str": 12,
-      "con": 4,
-      "ap": 2,
-      "ac": 11,
-      "dr": 2,
-      "dice": [
-        2,
-        4
-      ],
-      "aggressive": true,
       "sprite": "wolf",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "evasion"
     },
     "boss_crypt": {
       "id": "boss_crypt",
       "name": "파도묘지 수호자",
       "baseLevel": 12,
-      "str": 14,
-      "con": 4,
-      "ap": 0,
-      "ac": 11,
-      "dr": 3,
-      "dice": [
-        2,
-        6
-      ],
-      "aggressive": true,
       "sprite": "skeleton",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "balanced"
     },
     "boss_keep": {
       "id": "boss_keep",
       "name": "잿빛 철왕",
       "baseLevel": 25,
-      "str": 22,
-      "con": 6,
-      "ap": 2,
-      "ac": 12,
-      "dr": 6,
-      "dice": [
-        2,
-        8
-      ],
-      "aggressive": true,
       "sprite": "orc",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "boss_ant": {
       "id": "boss_ant",
       "name": "수정 여왕",
       "baseLevel": 24,
-      "str": 20,
-      "con": 6,
-      "ap": 1,
-      "ac": 12,
-      "dr": 6,
-      "dice": [
-        2,
-        8
-      ],
-      "aggressive": true,
       "sprite": "insect",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "accuracy"
     },
     "boss_wyrm": {
       "id": "boss_wyrm",
       "name": "폭풍 비룡",
       "baseLevel": 35,
-      "str": 25,
-      "con": 7,
-      "ap": 2,
-      "ac": 12,
-      "dr": 8,
-      "dice": [
-        3,
-        8
-      ],
-      "aggressive": true,
       "sprite": "dragon",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "attack"
     },
     "boss_abyss": {
       "id": "boss_abyss",
       "name": "용암심연 파수왕",
       "baseLevel": 44,
-      "str": 30,
-      "con": 8,
-      "ap": 2,
-      "ac": 13,
-      "dr": 10,
-      "dice": [
-        3,
-        10
-      ],
-      "aggressive": true,
       "sprite": "golem",
-      "loot": [
-        {
-          "item": "enhance_a",
-          "rate": 40,
-          "qty": [
-            1,
-            1
-          ]
-        }
-      ]
+      "loot": [],
+      "type": "health"
     }
   },
   "regions": {
@@ -810,34 +296,14 @@
       "spawns": [],
       "bosses": {},
       "shops": {
-        "무기상": [
-          "dagger",
-          "sword",
-          "greatsword"
-        ],
-        "방어구상": [
-          "cloth",
-          "leather",
-          "legs",
-          "helmet",
-          "gloves",
-          "boots",
-          "shield_s"
-        ],
         "잡화상": [
           "red",
-          "orange",
-          "clear",
           "return"
-        ],
-        "강화 상인": [
-          "enhance_w",
-          "enhance_a"
         ]
       },
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -845,7 +311,7 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
           "rate": 50,
           "qty": [
             1,
@@ -854,22 +320,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -920,7 +370,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -928,7 +378,39 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -937,22 +419,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1003,7 +469,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1011,7 +477,39 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1020,22 +518,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1075,38 +557,14 @@
       "spawns": [],
       "bosses": {},
       "shops": {
-        "무기상": [
-          "dagger",
-          "sword",
-          "greatsword"
-        ],
-        "방어구상": [
-          "cloth",
-          "leather",
-          "chain",
-          "plate",
-          "legs",
-          "helmet",
-          "gloves",
-          "boots",
-          "shield_s",
-          "shield_m",
-          "shield_l"
-        ],
         "잡화상": [
           "red",
-          "orange",
-          "clear",
           "return"
-        ],
-        "강화 상인": [
-          "enhance_w",
-          "enhance_a"
         ]
       },
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1114,7 +572,7 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
           "rate": 50,
           "qty": [
             1,
@@ -1123,22 +581,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1187,7 +629,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1195,7 +637,39 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1204,22 +678,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1265,7 +723,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1273,7 +731,39 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1282,22 +772,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1336,38 +810,14 @@
       "spawns": [],
       "bosses": {},
       "shops": {
-        "무기상": [
-          "dagger",
-          "sword",
-          "greatsword"
-        ],
-        "방어구상": [
-          "cloth",
-          "leather",
-          "chain",
-          "plate",
-          "legs",
-          "helmet",
-          "gloves",
-          "boots",
-          "shield_s",
-          "shield_m",
-          "shield_l"
-        ],
         "잡화상": [
           "red",
-          "orange",
-          "clear",
           "return"
-        ],
-        "강화 상인": [
-          "enhance_w",
-          "enhance_a"
         ]
       },
       "loot": [
         {
-          "item": "dagger",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1375,7 +825,7 @@
           ]
         },
         {
-          "item": "leather",
+          "item": "cloth",
           "rate": 50,
           "qty": [
             1,
@@ -1384,22 +834,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1454,7 +888,39 @@
           ]
         },
         {
-          "item": "chain",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1463,22 +929,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1560,7 +1010,39 @@
           ]
         },
         {
-          "item": "chain",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1569,22 +1051,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1640,7 +1106,39 @@
           ]
         },
         {
-          "item": "chain",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1649,22 +1147,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1721,7 +1203,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1729,7 +1211,39 @@
           ]
         },
         {
-          "item": "plate",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1738,22 +1252,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1771,7 +1269,7 @@
           ]
         },
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 1200,
           "qty": [
             1,
@@ -1802,7 +1300,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1810,7 +1308,39 @@
           ]
         },
         {
-          "item": "plate",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1819,22 +1349,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1852,7 +1366,7 @@
           ]
         },
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 1200,
           "qty": [
             1,
@@ -1903,7 +1417,7 @@
       "shops": {},
       "loot": [
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 100,
           "qty": [
             1,
@@ -1911,7 +1425,39 @@
           ]
         },
         {
-          "item": "plate",
+          "item": "cloth",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "legs",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "helmet",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "gloves",
+          "rate": 50,
+          "qty": [
+            1,
+            1
+          ]
+        },
+        {
+          "item": "boots",
           "rate": 50,
           "qty": [
             1,
@@ -1920,22 +1466,6 @@
         }
       ],
       "chestLoot": [
-        {
-          "item": "enhance_a",
-          "rate": 1800,
-          "qty": [
-            1,
-            1
-          ]
-        },
-        {
-          "item": "enhance_w",
-          "rate": 900,
-          "qty": [
-            1,
-            1
-          ]
-        },
         {
           "item": "red",
           "rate": 6000,
@@ -1953,7 +1483,7 @@
           ]
         },
         {
-          "item": "greatsword",
+          "item": "sword",
           "rate": 1200,
           "qty": [
             1,
@@ -1973,7 +1503,7 @@
       ]
     },
     {
-      "item": "orange",
+      "item": "red",
       "rate": 500,
       "qty": [
         1,
@@ -1981,7 +1511,7 @@
       ]
     },
     {
-      "item": "clear",
+      "item": "red",
       "rate": 100,
       "qty": [
         1,
@@ -1995,57 +1525,15 @@
         1,
         3
       ]
-    },
-    {
-      "item": "enhance_w",
-      "rate": 50,
-      "qty": [
-        1,
-        1
-      ]
-    },
-    {
-      "item": "enhance_a",
-      "rate": 100,
-      "qty": [
-        1,
-        1
-      ]
     }
   ],
   "gradeLoot": {
     "NORMAL": [],
-    "ELITE": [
-      {
-        "item": "enhance_a",
-        "rate": 50,
-        "qty": [
-          1,
-          1
-        ]
-      }
-    ],
-    "RARE": [
-      {
-        "item": "enhance_w",
-        "rate": 100,
-        "qty": [
-          1,
-          1
-        ]
-      }
-    ],
+    "ELITE": [],
+    "RARE": [],
     "BOSS": [
       {
-        "item": "enhance_w",
-        "rate": 150,
-        "qty": [
-          1,
-          1
-        ]
-      },
-      {
-        "item": "clear",
+        "item": "red",
         "rate": 300,
         "qty": [
           1,
@@ -2056,16 +1544,8 @@
   },
   "uniqueLoot": [
     {
-      "item": "greatsword",
+      "item": "sword",
       "rate": 500,
-      "qty": [
-        1,
-        1
-      ]
-    },
-    {
-      "item": "enhance_w",
-      "rate": 400,
       "qty": [
         1,
         1

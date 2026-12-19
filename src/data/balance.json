@@ -1,1 +1,150 @@
-{"baseHP":10,"baseSTR":10,"baseCON":3,"baseAP":0,"baseAC":8,"levelDamageStep":5,"levelHitStep":2,"apThresholdBase":40,"apThresholdDice":[3,20],"apTickDice":[1,20],"monsterSpawnThreshold":8,"monsterSpawnDice":[1,20],"chestFieldDice":[3,10],"chestDungeonDice":[2,10],"chestGoldDice":[10,10],"goldDice":[1,10],"expFactor":100,"deathLossPercent":5,"killExpFactor":10,"uniqueBossSides":10,"fieldSize":30,"dungeonSize":20,"grades":{"NORMAL":{"lv":0,"reward":1,"drop":1},"ELITE":{"lv":3,"reward":1.5,"drop":2},"RARE":{"lv":5,"reward":2,"drop":5},"BOSS":{"lv":10,"reward":5,"drop":10}},"gradeBounds":[[15,18,19],[14,17,19],[13,17,19],[13,16,18],[12,16,18],[12,15,18],[11,15,18],[11,14,17]],"safeWeapon":6,"safeArmor":3,"enhancementDecrease":10,"enhancementMin":10,"sellRate":0.5,"potions":{"red":[1,10],"orange":[1,10],"clear":[1,10]},"logLimit":1000,"potionBasePercent":{"red":10,"orange":20,"clear":30}}
+{
+  "monsterSpawnThreshold": 8,
+  "monsterSpawnDice": [
+    1,
+    20
+  ],
+  "chestFieldDice": [
+    3,
+    10
+  ],
+  "chestDungeonDice": [
+    2,
+    10
+  ],
+  "chestGoldDice": [
+    10,
+    10
+  ],
+  "goldDice": [
+    1,
+    10
+  ],
+  "expFactor": 100,
+  "deathLossPercent": 5,
+  "killExpFactor": 10,
+  "uniqueBossSides": 10,
+  "fieldSize": 30,
+  "dungeonSize": 20,
+  "grades": {
+    "NORMAL": {
+      "lv": 0,
+      "reward": 1,
+      "drop": 1
+    },
+    "ELITE": {
+      "lv": 3,
+      "reward": 1.5,
+      "drop": 2
+    },
+    "RARE": {
+      "lv": 5,
+      "reward": 2,
+      "drop": 5
+    },
+    "BOSS": {
+      "lv": 10,
+      "reward": 5,
+      "drop": 10
+    }
+  },
+  "gradeBounds": [
+    [
+      15,
+      18,
+      19
+    ],
+    [
+      14,
+      17,
+      19
+    ],
+    [
+      13,
+      17,
+      19
+    ],
+    [
+      13,
+      16,
+      18
+    ],
+    [
+      12,
+      16,
+      18
+    ],
+    [
+      12,
+      15,
+      18
+    ],
+    [
+      11,
+      15,
+      18
+    ],
+    [
+      11,
+      14,
+      17
+    ]
+  ],
+  "enhancementDecrease": 10,
+  "enhancementMin": 10,
+  "sellRate": 0.5,
+  "potions": {
+    "red": [
+      1,
+      20
+    ]
+  },
+  "logLimit": 1000,
+  "potionBasePercent": {
+    "red": 10
+  },
+  "baseAttributes": {
+    "str": 1,
+    "dex": 1,
+    "agi": 1,
+    "con": 10
+  },
+  "enhancementCost": 100,
+  "enhancementBand": 3,
+  "criticalPercent": 5,
+  "hitMultiplier": 1.5,
+  "hitMin": 5,
+  "hitMax": 95,
+  "mobWeights": {
+    "attack": [
+      40,
+      20,
+      20,
+      20
+    ],
+    "accuracy": [
+      20,
+      40,
+      20,
+      20
+    ],
+    "evasion": [
+      20,
+      20,
+      40,
+      20
+    ],
+    "health": [
+      20,
+      20,
+      20,
+      40
+    ],
+    "balanced": [
+      25,
+      25,
+      25,
+      25
+    ]
+  }
+}

@@ -1,19 +1,29 @@
 import {B,items,monsters} from '../data/catalog'
-import type{Game,Mob,Stats,Gear}from './types'
+import type{Game,Mob,Stats,Gear,Attributes,Attribute}from './types'
+export const attributes:Attribute[]=['str','dex','agi','con']
 export function integerSafe(n:number){if(!Number.isSafeInteger(n))throw Error('지원하는 정수 범위를 초과했습니다');return n}
-export function maxHP(lv:number,con:number){return integerSafe(Number(BigInt(B.baseHP)+BigInt(lv)*BigInt(con)))}
 export function requiredEXP(lv:number){const l=BigInt(lv);let n=10000n*l*l*l;if(n<2n)return Number(n);let x=n,y=(x+1n)/2n;while(y<x){x=y;y=(x+n/x)/2n};return integerSafe(Number(x))}
-export const hitBonus=(a:number,b:number)=>Math.trunc((a-b)/B.levelHitStep)
-export const hitChance=(a:number,b:number,ac:number)=>Math.max(1,Math.min(19,21+hitBonus(a,b)-ac))*5
-export const levelDamage=(lv:number)=>Math.floor(lv/B.levelDamageStep)
-export function gradeFrom(roll:number,floor:number){const [a,b,c]=B.gradeBounds[floor];return roll<=a?'NORMAL':roll<=b?'ELITE':roll<=c?'RARE':'BOSS'}
-export function armorDR(g:Gear){const d=items[g.item];return integerSafe((d.dr??0)+Number(BigInt(g.enh)*BigInt(d.drQuarter??4)/4n))}
-export function playerStats(g:Game):Stats{
- let s:Stats={lv:g.lv,maxHP:maxHP(g.lv,B.baseCON),str:B.baseSTR,con:B.baseCON,ap:B.baseAP,ac:B.baseAC,dr:0,dice:[1,2],enh:0}
- for(const id of Object.values(g.equip)){const a=g.gear.find(x=>x.id===id);if(!a)throw Error('장비 참조 누락');const d=items[a.item];s.ap+=d.ap??0;s.ac+=d.ac??0
- if(d.slot==='weapon'){s.dice=d.dice!;s.str+=a.str;s.ap+=a.ap;s.enh=a.enh}else{s.dr=integerSafe(s.dr+armorDR(a))}
- }
- return s
+export const gradeFrom=(roll:number,floor:number)=>{const [a,b,c]=B.gradeBounds[floor];return roll<=a?'NORMAL':roll<=b?'ELITE':roll<=c?'RARE':'BOSS'}
+export const hitChance=(hit:number,dodge:number)=>Math.max(B.hitMin,Math.min(B.hitMax,Math.round(100*B.hitMultiplier*hit/(B.hitMultiplier*hit+dodge))))
+export const enhancementChance=(current:number)=>Math.max(B.enhancementMin,100-B.enhancementDecrease*Math.floor(current/B.enhancementBand))
+export const armorDEF=(g:Gear)=>integerSafe((items[g.item].def??0)+g.enh)
+export const weaponATK=(g:Gear)=>integerSafe((items[g.item].atk??0)+g.enh)
+export function baseStats(lv:number,allocation:Attributes):Attributes{
+ return Object.fromEntries(attributes.map(k=>[k,integerSafe(B.baseAttributes[k]+lv-1+allocation[k])])) as Attributes
 }
-export function monsterStats(m:Mob):Stats{const d=monsters[m.def];return {lv:m.lv,maxHP:maxHP(m.lv,d.con),str:d.str,con:d.con,ap:d.ap,ac:d.ac,dr:d.dr,dice:d.dice,enh:0}}
-export const enhancementChance=(current:number,weapon:boolean)=>Math.max(B.enhancementMin,100-B.enhancementDecrease*Math.max(0,current+1-(weapon?B.safeWeapon:B.safeArmor)))
+export function derive(lv:number,a:Attributes,atk=0,def=0,hit=0,hp=0):Stats{
+ return {...a,lv,maxHP:integerSafe(a.con+hp),atk:integerSafe(a.str+atk),hit:integerSafe(a.dex+hit),dodge:a.agi,def}
+}
+export function playerStats(g:Game):Stats{
+ let atk=0,def=0,hit=0,hp=0
+ for(const id of Object.values(g.equip)){const e=g.gear.find(x=>x.id===id);if(!e)throw Error('장비 참조 누락');if(items[e.item].slot==='weapon'){atk+=weaponATK(e);hit+=e.hit}else{def+=armorDEF(e);hp+=e.hp}}
+ return derive(g.lv,baseStats(g.lv,g.allocation),atk,integerSafe(def),hit,hp)
+}
+// Allocate exact cumulative extra points by largest remainder; fixed attribute order breaks ties.
+export function monsterAllocation(lv:number,type:keyof typeof B.mobWeights):Attributes{
+ const n=lv-1,weights=B.mobWeights[type],raw=weights.map(w=>BigInt(n)*BigInt(w)),a=raw.map(x=>Number(x/100n)),left=n-a.reduce((x,y)=>x+y,0)
+ const order=attributes.map((_,i)=>i).sort((i,j)=>Number(raw[j]%100n-raw[i]%100n)||i-j)
+ for(let i=0;i<left;i++)a[order[i]]++
+ return Object.fromEntries(attributes.map((k,i)=>[k,a[i]])) as Attributes
+}
+export function monsterStats(m:Mob):Stats{return derive(m.lv,baseStats(m.lv,monsterAllocation(m.lv,monsters[m.def].type)),1)}

@@ -90,7 +90,7 @@ test('landscape mobile shows navigation and both panels without page overflow',a
 
 test('combat control row remains present and result requires explicit confirmation',async({page})=>{
  const g=newGame('결과 확인',123,'result-guard');enter(g,'START_FIELD',0);const i=idx(g.map!,g.map!.pos)
- const mob={id:'result-guard-mob',def:'hare',grade:'NORMAL' as const,lv:monsters.hare.baseLevel,hp:1,unique:false};g.map!.cells[i]={kind:'MONSTER',mob};startBattle(g,i,[])
+ const mob={id:'result-guard-mob',def:'hare',grade:'NORMAL' as const,lv:monsters.hare.baseLevel,hp:1,unique:false};g.map!.cells[i]={kind:'MONSTER',mob};startBattle(g,i,[]);g.battle!.turn='player'
  for(let seed=1;seed<1000;seed++){if(resolveAttack({rng:seed},playerStats(g),monsterStats(mob)).hit){g.rng=seed;break}}
  await page.setViewportSize({width:390,height:844});await page.goto('/')
  await page.locator('input[type=file]').setInputFiles({name:'result.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(g))})
