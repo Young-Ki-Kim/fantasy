@@ -174,3 +174,20 @@
  .combat .enemy .sprite{width:clamp(26px,5dvh,44px)}
  .combat .enemy-info{gap:1px}
 }
+
+/* Real AP values update once per engine tick; ready values remain visible until the action. */
+.battle-ap{width:100%;max-width:440px;min-width:0;background:#142122;border:1px solid #344542;border-radius:6px;padding:6px 8px}
+.ap-heading{display:flex;justify-content:space-between;align-items:center;gap:5px;margin-bottom:5px;font-size:11px;color:var(--muted)}
+.ap-heading .command-status{min-height:0;margin:0;font-size:11px;text-align:right}
+.ap-bars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.enemy .ap-bars .bar-wrap{margin:0;width:100%}
+.ap-bars .bar-track>div{transition:width .12s linear}
+.ap-bars .bar-track{height:7px}
+@media(max-width:800px){
+ .battle-ap{grid-column:1/-1;padding:4px 5px}
+ .ap-heading{font-size:10px;margin-bottom:3px;gap:3px}
+ .ap-heading .command-status{font-size:10px}
+ .ap-bars{gap:7px}
+ .ap-bars .bar-label{font-size:10px;margin-bottom:2px}
+ .ap-bars .bar-track{height:5px}
+}

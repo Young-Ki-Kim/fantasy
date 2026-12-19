@@ -50,12 +50,15 @@ export function destinations(g:Game){return [...Object.values(regions).filter(r=
 function returnTo(g:Game,destination:string,l:Log[]){if(!destinations(g).some(x=>x.key===destination))throw Error('등록되지 않은 귀환 위치');const [id,f]=destination.split(':');consume(g,'return');if(g.battle)report(g,getMob(g)!,'return');enter(g,id,Number(f),regions[id].kind==='town'?undefined:{kind:'portal'});if(regions[id].kind==='town')g.hp=maxHP(g.lv,B.baseCON);log(l,`${regions[id].name}(으)로 귀환`)}
 function potion(g:Game,item:string,l:Log[]){const d=B.potions[item as keyof typeof B.potions];if(!d)throw Error('회복 물약이 아닙니다');const mh=maxHP(g.lv,B.baseCON);if(g.hp>=mh)throw Error('HP가 가득 찼습니다');consume(g,item);const percent=roll(g,d),amt=Math.min(mh-g.hp,Math.max(1,Number(BigInt(mh)*BigInt(percent)/100n)));g.hp+=amt;if(g.battle){const stats=g.battle.stats??=emptyBattleStats(true);stats.potions=integerSafe(stats.potions+1);stats.healed=integerSafe(stats.healed+amt);stats.last={actor:'player',kind:'heal',amount:amt}}l.push({text:`${items[item].name} · HP +${amt}`,...(g.battle?{combat:{actor:'player',kind:'heal',amount:amt} as const}:{})});log(l,`회복 주사위 ${percent}%`,true)}
 function submit(g:Game,cmd:BattleAction){const b=g.battle!;if(b.command)throw Error('이미 진행 중입니다');if(b.first&&cmd.kind==='return')throw Error('비선공 몬스터와의 첫 행동으로 귀환할 수 없습니다');b.command=cmd}
-export function advanceBattle(g:Game,l:Log[]){
+export function advanceBattle(g:Game,l:Log[],tickFrame=false){
  const b=g.battle;if(!b?.command)throw Error('전투 명령 없음');const m=getMob(g);if(!m)throw Error('몬스터 없음')
  // Existing queued action must be processed before another tick is rolled.
  while(!b.queue.length){const pg=Math.max(1,roll(g,B.apTickDice)+playerStats(g).ap),mg=Math.max(1,roll(g,B.apTickDice)+monsterStats(m).ap);b.tick++;b.pAP+=pg;b.mAP+=mg;log(l,`Tick ${b.tick}: AP P ${b.pAP} (+${pg}), M ${b.mAP} (+${mg}) / ${b.threshold}`,true)
  const queue:Actor[]=[];if(b.pAP>=b.threshold)queue.push('player');if(b.mAP>=b.threshold)queue.push('monster')
  if(queue.length===2&&(b.mAP>b.pAP||b.mAP===b.pAP&&integer(g,2)===2))queue.reverse();b.queue=queue
+ // A UI frame ends after a single real tick, including a newly ready queue.
+ // The following frame processes its first actor without rolling again.
+ if(tickFrame)return
  }
  const stats=b.stats??=emptyBattleStats(true);const actor=b.queue.shift()!,cmd=b.command;if(actor==='player'){b.pAP=0;b.first=false
  if(cmd.kind==='attack'){const a=resolveAttack(g,playerStats(g),monsterStats(m));attackLog(l,'player','플레이어',a);stats.attacks=integerSafe(stats.attacks+1);if(a.hit)stats.hits=integerSafe(stats.hits+1);if(a.critical)stats.criticals=integerSafe(stats.criticals+1);stats.dealt=integerSafe(stats.dealt+Math.min(m.hp,a.damage));stats.last={actor:'player',kind:a.hit?(a.critical?'critical':'hit'):'miss',amount:a.damage};m.hp=Math.max(0,m.hp-a.damage);cmd.remaining--;if(!m.hp){victory(g,l);return}if(cmd.remaining===0)b.command=null}
@@ -90,7 +93,7 @@ export function dispatch(state:Game,c:Command):Result{
  case'attack':if(c.count!==1)throw Error('공격은 1회만 가능합니다');submit(g,{kind:'attack',remaining:1});break
  case'potion':if(!(g.stack[c.item]>0)||!B.potions[c.item as keyof typeof B.potions]||g.hp>=maxHP(g.lv,B.baseCON))throw Error('물약을 사용할 수 없습니다');if(b)submit(g,{kind:'potion',item:c.item});else potion(g,c.item,l);break
  case'return':if(!(g.stack.return>0)||!destinations(g).some(x=>x.key===c.destination))throw Error('귀환 불가');if(b)submit(g,{kind:'return',destination:c.destination});else returnTo(g,c.destination,l);break
- case'step':advanceBattle(g,l);break
+ case'step':advanceBattle(g,l,true);break
  case'stop':if(b)b.command=null;break
  case'equip':equipTo(g,c.id);log(l,`${items[eq(g,c.id).item].name} 착용`);break
  case'unequip':delete g.equip[c.slot];break
