@@ -1,5 +1,5 @@
-import {B,items,monsters,regions,commonLoot,gradeLoot,uniqueLoot} from '../data/catalog'
-import {chance,integer,roll} from './dice'
+import {B,items,monsters,regions,commonLoot,gradeLoot,typeLoot,randomGearLoot} from '../data/catalog'
+import {chance,integer,roll,pick} from './dice'
 import {attributes,enhancementChance,hitChance,integerSafe,monsterStats,playerStats,requiredEXP} from './stats'
 import {DELTA,enter,idx,inBounds,opposite,reveal} from './map'
 import type {Actor,Attribute,Battle,BattleAction,BattleReport,BattleStats,Dir,Game,Gear,Log,Loot,Mob,Result,Slot,Stats} from './types'
@@ -22,8 +22,17 @@ export function newGame(name:string,seed:number,id:string):Game{
  const g:Game={version:2,id,name:name.trim()||'모험가',revision:0,rng:seed>>>0||1,serial:0,lv:1,exp:0,allocation:{str:0,dex:0,agi:0,con:0},points:0,hp:B.baseAttributes.con,gold:0,gear:[],stack:{},equip:{},region:'START_TOWN',floor:0,map:null,battle:null,portals:[],settings:{detail:false}}
  for(const id of ['sword','cloth','legs','helmet','gloves','boots']){addItem(g,id,1,'start');g.equip[items[id].slot!]=g.gear.at(-1)!.id}addItem(g,'red',10,'start');addItem(g,'return',3,'start');return g
 }
+function grantLoot(g:Game,l:Log[],id:string,n:number,dropLevel:number,obtained?:Record<string,number>){
+ addItem(g,id,n,'drop',dropLevel);if(obtained)obtained[id]=integerSafe((obtained[id]??0)+n);log(l,`${items[id].name} ×${n} 획득`)
+}
 export function applyLoot(g:Game,l:Log[],tables:Loot[][],mult=1,obtained?:Record<string,number>,dropLevel=1){
- for(const table of tables)for(const entry of table){const p=Math.min(10000,entry.rate*mult);const ok=chance(g,p);log(l,`${items[entry.item].name} 드롭 ${p/100}%: ${ok?'성공':'실패'}`,true);if(ok){const n=roll(g,entry.qty);addItem(g,entry.item,n,'drop',dropLevel);if(obtained)obtained[entry.item]=integerSafe((obtained[entry.item]??0)+n);log(l,`${items[entry.item].name} ×${n} 획득`)}}
+ for(const table of tables)for(const entry of table){const p=Math.min(10000,entry.rate*mult);const ok=chance(g,p);log(l,`${items[entry.item].name} 드롭 ${p/100}%: ${ok?'성공':'실패'}`,true);if(ok)grantLoot(g,l,entry.item,roll(g,entry.qty),dropLevel,obtained)}
+}
+// Fixed final probability; one roll for the pool and one uniform equipment choice on success.
+export function applyRandomGear(g:Game,l:Log[],rate:number,dropLevel:number,obtained?:Record<string,number>){
+ if(rate===0)return
+ const ok=chance(g,rate);log(l,`무작위 장비 드롭 ${rate/100}%: ${ok?'성공':'실패'}`,true)
+ if(ok)grantLoot(g,l,pick(g,randomGearLoot.items),1,dropLevel,obtained)
 }
 function gainExp(g:Game,n:number,l:Log[]){g.exp=integerSafe(g.exp+n);while(g.exp>=requiredEXP(g.lv)){g.exp-=requiredEXP(g.lv);g.lv=integerSafe(g.lv+1);g.points=integerSafe(g.points+1);g.hp=playerStats(g).maxHP;log(l,`레벨 업! Lv.${g.lv} · HP 전량 회복`)}}
 export function getMob(g:Game){const c=g.battle&&g.map?.cells[g.battle.target];if(c&&c.kind==='MONSTER')return c.mob;return null}
@@ -58,7 +67,8 @@ export function resolveAttack(g:{rng:number},attacker:Stats,defender:Stats){
 function victory(g:Game,l:Log[]){const m=getMob(g)!;const grade=B.grades[m.grade];const def=monsters[m.def],r=regions[g.region]
  const half=BigInt(grade.reward*2);const exp=integerSafe(Number(BigInt(m.lv)*BigInt(B.killExpFactor)*half/2n)),gold=integerSafe(Number(BigInt(m.lv)*BigInt(roll(g,B.goldDice))*half/2n))
  const levelBefore=g.lv,loot:Record<string,number>={};g.gold=integerSafe(g.gold+gold);l.push({text:`${def.name} 처치 · EXP +${exp} · 골드 +${gold}`,color:m.grade});gainExp(g,exp,l)
- applyLoot(g,l,[commonLoot,r.loot,def.loot,gradeLoot[m.grade],...(m.unique?[uniqueLoot]:[])],grade.drop,loot,m.lv)
+ applyLoot(g,l,[commonLoot,r.loot,typeLoot[def.type],def.loot,gradeLoot[m.grade]],grade.drop,loot,m.lv)
+ applyRandomGear(g,l,m.unique?randomGearLoot.uniqueRate:randomGearLoot.gradeRates[m.grade],m.lv,loot)
  report(g,m,'victory',exp,gold,loot,g.lv-levelBefore)
  g.map!.cells[g.battle!.target]=null;g.battle=null;reveal(g.map!)
 }
@@ -94,7 +104,7 @@ function move(g:Game,dir:Dir,l:Log[]){const m=g.map;if(!m)throw Error('맵 없�
  if(!c)return
  if(c.kind==='MONSTER')startBattle(g,i,l)
  if(c.kind==='PORTAL'&&!g.portals.includes(c.key)){g.portals.push(c.key);log(l,'귀환 포탈 등록')}
- if(c.kind==='CHEST'){const r=regions[g.region],gold=(r.bonus+1)*roll(g,B.chestGoldDice);g.gold=integerSafe(g.gold+gold);log(l,`보물상자 · 골드 +${gold}`);applyLoot(g,l,[r.chestLoot],1,undefined,Math.max(1,r.bonus+1));m.cells[i]=null;reveal(m)}
+ if(c.kind==='CHEST'){const r=regions[g.region],gold=(r.bonus+1)*roll(g,B.chestGoldDice);g.gold=integerSafe(g.gold+gold);log(l,`보물상자 · 골드 +${gold}`);const dropLevel=Math.max(1,r.bonus+1);applyLoot(g,l,[r.chestLoot],1,undefined,dropLevel);applyRandomGear(g,l,randomGearLoot.chestRate,dropLevel);m.cells[i]=null;reveal(m)}
  if(c.kind==='STAIRS'){const old=g.floor;enter(g,g.region,c.to,{kind:'stairs',from:old});log(l,`B${c.to}F 진입`)}
  if(c.kind==='EXIT')regionExit(g,c.dir,l)
  if(c.kind==='NPC')log(l,c.name)

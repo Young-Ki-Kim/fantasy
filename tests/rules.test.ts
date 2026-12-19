@@ -1,11 +1,11 @@
 import {describe,it,expect} from 'vitest'
-import {B,regions,items,monsters,commonLoot} from '../src/data/catalog'
+import {B,regions,items,monsters,commonLoot,typeLoot,randomGearLoot} from '../src/data/catalog'
 import {gradeFrom,hitChance,armorDEF,enhancementChance,playerStats,requiredEXP,monsterStats,monsterAllocation} from '../src/engine/stats'
-import {newGame,dispatch,addItem,resolveAttack,advanceBattle,startBattle,isPlayerTurn} from '../src/engine/game'
+import {newGame,dispatch,addItem,resolveAttack,advanceBattle,startBattle,isPlayerTurn,applyRandomGear} from '../src/engine/game'
 import {enter,idx,opposite,makeMob,reveal} from '../src/engine/map'
 import {integer} from '../src/engine/dice'
 import {validateGame} from '../src/storage/save'
-import type {Game,Grade,Mob} from '../src/engine/types'
+import type {Game,Grade,Mob,Log} from '../src/engine/types'
 const fresh=()=>newGame('검증',12345,'test')
 function battle(g:Game,aggressive=false){
  enter(g,'START_FIELD',0);const i=idx(g.map!,g.map!.pos),def=aggressive?'goblin':'hare',m:Mob={id:'testmob',grade:'NORMAL',def,lv:monsters[def].baseLevel,hp:1,unique:false};m.hp=monsterStats(m).maxHP;g.map!.cells[i]={kind:'MONSTER',mob:m};startBattle(g,i,[]);return g
@@ -105,5 +105,69 @@ describe('선제 공격·라운드 및 파생 능력치',()=>{
   const g=battle(fresh(),true);g.battle!.initiative={player:1,monster:20};g.battle!.round=2;g.battle!.turn='player';g.battle!.stats!.last={actor:'player',kind:'heal',amount:1};
   const legacy=JSON.parse(JSON.stringify(g));delete legacy.battle.potionUsed;const migrated=validateGame(legacy);
   expect(migrated.battle!.initiative).toEqual(g.battle!.initiative);expect(migrated.battle!.round).toBe(1);expect(migrated.battle!.turn).toBe('player');expect(migrated.battle!.potionUsed).toBe(true)
+ })
+})
+
+describe('지역·유형·등급별 드롭 보완',()=>{
+ it('새벽섬 균등 분포와 지역 특화, 유형별 추가 드롭 및 상자 6종 풀',()=>{
+  const gear=['sword','cloth','legs','helmet','gloves','boots']
+  expect(randomGearLoot.items).toEqual(gear)
+  expect(randomGearLoot.items.every(id=>items[id].kind==='equipment')).toBe(true)
+  expect(regions.START_FIELD.loot.map(x=>x.rate)).toEqual([58,58,58,58,58,58])
+  const favored={START_DUNGEON:'cloth',WEST_FIELD:'sword',ORC_WOODS:'gloves',EAST_FIELD:'boots',WEST_DUNGEON:'helmet',DESERT:'legs',INSECT_DUNGEON:'gloves',WYRM_VALLEY:'sword',WYRM_DUNGEON:'cloth'}
+  for(const [region,id] of Object.entries(favored)){
+   const loot=regions[region].loot;expect(loot.map(x=>x.item)).toEqual(gear)
+   expect(loot.map(x=>x.rate)).toEqual(gear.map(x=>x===id?150:40))
+  }
+  expect(Object.fromEntries(Object.entries(typeLoot).map(([k,v])=>[k,v.map(x=>[x.item,x.rate,x.qty])]))).toEqual({
+   attack:[['sword',50,[1,1]]],accuracy:[['gloves',25,[1,1]],['helmet',25,[1,1]]],
+   evasion:[['boots',50,[1,1]]],health:[['cloth',25,[1,1]],['legs',25,[1,1]]],
+   balanced:[['red',500,[1,2]]]
+  })
+  for(const r of Object.values(regions))expect(r.chestLoot.map(x=>[x.item,x.rate,x.qty])).toEqual([['red',6000,[1,5]],['return',3000,[1,2]]])
+  expect(randomGearLoot.gradeRates).toEqual({NORMAL:0,ELITE:0,RARE:1000,BOSS:3000})
+  expect([randomGearLoot.uniqueRate,randomGearLoot.chestRate]).toEqual([10000,1200])
+ })
+ it('확정 무작위 장비 1개, 강화 0 및 옵션 범위, 결과 집계; 0%는 판정 없음',()=>{
+  const g=fresh(),logs:Log[]=[],obtained:Record<string,number>={},seed=g.rng
+  applyRandomGear(g,logs,0,10,obtained);expect(g.rng).toBe(seed);expect(logs).toEqual([])
+  applyRandomGear(g,logs,10000,10,obtained)
+  expect(g.gear).toHaveLength(7);const e=g.gear.at(-1)!
+  expect(randomGearLoot.items).toContain(e.item);expect(e.enh).toBe(0);expect(e.source).toBe('drop')
+  expect(e.hit+e.hp).toBeLessThan(10);expect(e.hit+e.hp).toBeGreaterThanOrEqual(0)
+  expect(obtained).toEqual({[e.item]:1});expect(logs[0].text).toBe('무작위 장비 드롭 100%: 성공')
+ })
+ it('처치 보상: 등급 배율 없는 별도 장비 판정, 고유 보스는 100% 한 번만, 결과창과 일치',()=>{
+  for(const [grade,unique,rate] of [['NORMAL',false,0],['ELITE',false,0],['RARE',false,10],['BOSS',false,30],['BOSS',true,100]] as const){
+   const g=battle(fresh());const c=g.map!.cells[g.battle!.target];if(c?.kind!=='MONSTER')throw Error('fixture')
+   c.mob.def=unique?'boss_island':'goblin';c.mob.grade=grade;c.mob.unique=unique;c.mob.lv=monsters[c.mob.def].baseLevel+B.grades[grade].lv;c.mob.hp=1
+   g.battle!.initiative={player:20,monster:1};g.battle!.turn='player';g.gear[0].hit=1000
+   for(let seed=1;seed<100;seed++){if(resolveAttack({rng:seed},playerStats(g),monsterStats(c.mob)).hit){g.rng=seed;break}}
+   const r=dispatch(dispatch(g,{kind:'attack',count:1}).game,{kind:'step'})
+   expect(r.game.battle).toBeNull();expect(r.game.battleReport?.outcome).toBe('victory')
+   const checks=r.logs.filter(x=>x.text.startsWith('무작위 장비 드롭'))
+   expect(checks).toHaveLength(rate===0?0:1)
+   if(rate)expect(checks[0].text).toContain(`무작위 장비 드롭 ${rate}%:`)
+   if(unique){expect(checks[0].text).toBe('무작위 장비 드롭 100%: 성공');expect(r.game.gear.length).toBeGreaterThanOrEqual(7)}
+   const gains:Record<string,number>={}
+   for(const e of r.game.gear.slice(6)){gains[e.item]=(gains[e.item]??0)+1;expect(e.hit+e.hp).toBeLessThan(c.mob.lv)}
+   expect(Object.fromEntries(Object.entries(r.game.battleReport!.loot).filter(([id])=>items[id].kind==='equipment'))).toEqual(gains)
+   expect(r.logs.some(x=>x.text.startsWith(`${unique?'신발':'상의'} 드롭 ${(unique?0.5:0.25)*B.grades[grade].drop}%:`))).toBe(true)
+  }
+ })
+ it('상자는 골드와 소비품 판정 유지, 장비는 독립적인 12% 1회 및 지역 옵션',()=>{
+  const base=fresh();enter(base,'START_DUNGEON',1);const m=base.map!;m.pos={x:10,y:10}
+  const target=idx(m,{x:11,y:10});m.cells[target]={kind:'CHEST'}
+  let found=false
+  for(let seed=1;seed<=100;seed++){
+   const g=structuredClone(base);g.rng=seed;const r=dispatch(g,{kind:'move',dir:'E'})
+   expect(r.game.map!.cells[target]).toBeNull();expect(r.game.gold).toBeGreaterThanOrEqual(40);expect(r.game.gold).toBeLessThanOrEqual(400)
+   const checks=r.logs.filter(x=>x.text.startsWith('무작위 장비 드롭'))
+   expect(checks).toHaveLength(1);expect(checks[0].text).toContain('무작위 장비 드롭 12%:')
+   expect(r.logs.some(x=>x.text.startsWith('검 드롭'))).toBe(false)
+   const drops=r.game.gear.slice(6);expect(drops.length).toBeLessThanOrEqual(1)
+   if(drops.length){found=true;expect(drops[0].hit+drops[0].hp).toBeLessThan(4)}
+  }
+  expect(found).toBe(true)
  })
 })

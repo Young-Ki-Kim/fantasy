@@ -357,14 +357,6 @@
             1,
             2
           ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
-          ]
         }
       ]
     },
@@ -393,7 +385,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -401,7 +393,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -409,7 +401,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -417,7 +409,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -425,7 +417,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -433,7 +425,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 58,
           "qty": [
             1,
             1
@@ -455,14 +447,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -492,7 +476,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -500,7 +484,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -508,7 +492,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -516,7 +500,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -524,7 +508,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -532,7 +516,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -554,14 +538,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -618,14 +594,6 @@
             1,
             2
           ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
-          ]
         }
       ]
     },
@@ -652,7 +620,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -660,7 +628,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -668,7 +636,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -676,7 +644,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -684,7 +652,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -692,7 +660,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -714,14 +682,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -746,7 +706,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -754,7 +714,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -762,7 +722,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -770,7 +730,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -778,7 +738,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -786,7 +746,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -808,14 +768,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -871,14 +823,6 @@
             1,
             2
           ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
-          ]
         }
       ]
     },
@@ -903,7 +847,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -911,7 +855,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -919,7 +863,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -927,7 +871,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -935,7 +879,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -943,7 +887,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -965,14 +909,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1025,7 +961,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1033,7 +969,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1041,7 +977,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1049,7 +985,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -1057,7 +993,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1065,7 +1001,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1087,14 +1023,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1121,7 +1049,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1129,7 +1057,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1137,7 +1065,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -1145,7 +1073,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1153,7 +1081,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1161,7 +1089,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1183,14 +1111,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1226,7 +1146,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1234,7 +1154,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1242,7 +1162,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1250,7 +1170,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1258,7 +1178,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -1266,7 +1186,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1288,14 +1208,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1323,7 +1235,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -1331,7 +1243,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1339,7 +1251,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1347,7 +1259,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1355,7 +1267,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1363,7 +1275,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1385,14 +1297,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1440,7 +1344,7 @@
       "loot": [
         {
           "item": "sword",
-          "rate": 100,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1448,7 +1352,7 @@
         },
         {
           "item": "cloth",
-          "rate": 50,
+          "rate": 150,
           "qty": [
             1,
             1
@@ -1456,7 +1360,7 @@
         },
         {
           "item": "legs",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1464,7 +1368,7 @@
         },
         {
           "item": "helmet",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1472,7 +1376,7 @@
         },
         {
           "item": "gloves",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1480,7 +1384,7 @@
         },
         {
           "item": "boots",
-          "rate": 50,
+          "rate": 40,
           "qty": [
             1,
             1
@@ -1502,14 +1406,6 @@
           "qty": [
             1,
             2
-          ]
-        },
-        {
-          "item": "sword",
-          "rate": 1200,
-          "qty": [
-            1,
-            1
           ]
         }
       ]
@@ -1548,14 +1444,90 @@
       }
     ]
   },
-  "uniqueLoot": [
-    {
-      "item": "sword",
-      "rate": 500,
-      "qty": [
-        1,
-        1
-      ]
-    }
-  ]
+  "typeLoot": {
+    "attack": [
+      {
+        "item": "sword",
+        "rate": 50,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "accuracy": [
+      {
+        "item": "gloves",
+        "rate": 25,
+        "qty": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "helmet",
+        "rate": 25,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "evasion": [
+      {
+        "item": "boots",
+        "rate": 50,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "health": [
+      {
+        "item": "cloth",
+        "rate": 25,
+        "qty": [
+          1,
+          1
+        ]
+      },
+      {
+        "item": "legs",
+        "rate": 25,
+        "qty": [
+          1,
+          1
+        ]
+      }
+    ],
+    "balanced": [
+      {
+        "item": "red",
+        "rate": 500,
+        "qty": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "randomGearLoot": {
+    "items": [
+      "sword",
+      "cloth",
+      "legs",
+      "helmet",
+      "gloves",
+      "boots"
+    ],
+    "gradeRates": {
+      "NORMAL": 0,
+      "ELITE": 0,
+      "RARE": 1000,
+      "BOSS": 3000
+    },
+    "uniqueRate": 10000,
+    "chestRate": 1200
+  }
 }

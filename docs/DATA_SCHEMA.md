@@ -8,3 +8,5 @@
 - Battle: turn, round, initiative(player & monster D20 또는 비선공 선제 대기 null), potionUsed(턴당 한 번; 다음 플레이어 턴 초기화), target, command, stats. AP 필드 없음.
 - v1 변환은 SDD §10 참고. 저장 후 revision 충돌 시 거부. 동일 IndexedDB 사용.
 - 강화 및 난수는 엔진에서 원자 처리, 화면에는 계산 결과만 표시.
+
+- 콘텐츠 드롭: Region.loot / MobDef.loot / commonLoot / typeLoot(MobType별) / gradeLoot(등급별)은 Loot[] (item, rate: bp, qty: Dice). randomGearLoot는 items(6종 장비 ID), gradeRates(최종 bp), uniqueRate, chestRate. 신규 콘텐츠 정의만 변경, 저장 스키마 v2 유지.
