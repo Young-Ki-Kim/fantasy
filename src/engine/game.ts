@@ -61,7 +61,7 @@ export function advanceBattle(g:Game,l:Log[],_tickFrame=false){
  if(b.turn==='player'){
   const cmd=b.command;if(!cmd)throw Error('플레이어 행동을 선택하세요')
   if(cmd.kind==='return'){returnTo(g,cmd.destination,l);return}
-  if(cmd.kind==='potion')potion(g,cmd.item,l)
+  if(cmd.kind==='potion'){potion(g,cmd.item,l);b.command=null;return}
   else{const a=resolveAttack(g,playerStats(g),monsterStats(m));attackLog(l,'player','플레이어',a);stats.attacks++;if(a.hit)stats.hits++;if(a.critical)stats.criticals++;stats.dealt=integerSafe(stats.dealt+Math.min(m.hp,a.damage));stats.last={actor:'player',kind:a.hit?(a.critical?'critical':'hit'):'miss',amount:a.damage};m.hp=Math.max(0,m.hp-a.damage);if(!m.hp){victory(g,l);return}}
   b.command=null;b.turn='monster'
  }else{
@@ -96,7 +96,7 @@ export function dispatch(state:Game,c:Command):Result{
  case'move':move(g,c.dir,l);break
  case'exit':if(g.map)throw Error('맵에서는 출입구 칸으로 이동하세요');regionExit(g,c.dir,l);break
  case'attack':if(c.count!==1)throw Error('공격은 1회만 가능합니다');submit(g,{kind:'attack',remaining:1});break
- case'potion':if(!(g.stack[c.item]>0)||!B.potions[c.item as keyof typeof B.potions]||g.hp>=playerStats(g).maxHP)throw Error('물약을 사용할 수 없습니다');if(b)submit(g,{kind:'potion',item:c.item});else potion(g,c.item,l);break
+ case'potion':if(!(g.stack[c.item]>0)||!B.potions[c.item as keyof typeof B.potions]||g.hp>=playerStats(g).maxHP)throw Error('물약을 사용할 수 없습니다');if(b&&!isPlayerTurn(g))throw Error('플레이어 행동 차례가 아닙니다');potion(g,c.item,l);break
  case'return':if(!(g.stack.return>0)||!destinations(g).some(x=>x.key===c.destination))throw Error('귀환 불가');if(b)submit(g,{kind:'return',destination:c.destination});else returnTo(g,c.destination,l);break
  case'step':advanceBattle(g,l,true);break
  case'stop':if(b)b.command=null;break

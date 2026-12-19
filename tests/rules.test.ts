@@ -59,3 +59,26 @@ describe('교대 전투 및 골드 강화',()=>{
  it('자유 분배 및 재개 가능한 전투 저장',()=>{let g=fresh();g.lv=2;g.points=1;g=dispatch(g,{kind:'allocate',attribute:'dex'}).game;expect(playerStats(g).dex).toBe(3);expect(g.points).toBe(0);g=battle(g);g.battle!.turn='player';g=dispatch(g,{kind:'attack',count:1}).game;expect(dispatch(validateGame(JSON.parse(JSON.stringify(g))),{kind:'step'})).toEqual(dispatch(g,{kind:'step'}))})
  it('승리 보상은 한 번, 레벨업 포인트 부여',()=>{const g=battle(fresh());g.battle!.turn='player';const c=g.map!.cells[g.battle!.target];if(c?.kind!=='MONSTER')throw Error('fixture');c.mob.hp=1;g.exp=requiredEXP(1)-10;for(let seed=1;seed<100;seed++){if(resolveAttack({rng:seed},playerStats(g),monsterStats(c.mob)).hit){g.rng=seed;break}}const r=dispatch(dispatch(g,{kind:'attack',count:1}).game,{kind:'step'}).game;expect(r.lv).toBe(2);expect(r.points).toBe(1);expect(r.battleReport?.outcome).toBe('victory');expect(r.hp).toBe(playerStats(r).maxHP);expect(()=>dispatch(r,{kind:'move',dir:'N'})).toThrow();expect(dispatch(r,{kind:'ackBattleReport'}).game.battleReport).toBeUndefined()})
 })
+
+
+describe('전투 중 보조 물약 행동',()=>{
+ it('물약 즉시 회복, 소모 후 같은 차례와 라운드 유지, 공격 가능',()=>{
+  const g=battle(fresh());g.hp=1;g.battle!.turn='player';const round=g.battle!.round,target=g.battle!.target,enemy=structuredClone(g.map!.cells[target]);
+  const first=dispatch(g,{kind:'potion',item:'red'}).game;
+  expect(first.hp).toBeGreaterThan(g.hp);expect(first.stack.red).toBe(9);expect(first.battle!.round).toBe(round);expect(first.battle!.command).toBeNull();expect(isPlayerTurn(first)).toBe(true);expect(first.map!.cells[target]).toEqual(enemy);
+  const second=dispatch(first,{kind:'potion',item:'red'}).game;
+  expect(second.stack.red).toBe(8);expect(second.battle!.stats!.potions).toBe(2);expect(second.battle!.stats!.healed).toBe(second.hp-g.hp);expect(isPlayerTurn(validateGame(second))).toBe(true);
+  const attack=dispatch(second,{kind:'attack',count:1}).game;expect(attack.battle!.command?.kind).toBe('attack');expect(dispatch(attack,{kind:'step'}).game.battle?.turn).toBe('monster')
+ })
+ it('몬스터 턴과 공격 대기 중 물약 사용 불가, 이전 상태 유지',()=>{
+  const g=battle(fresh());g.hp=1;g.battle!.turn='monster';
+  const before=structuredClone(g);expect(()=>dispatch(g,{kind:'potion',item:'red'})).toThrow('플레이어 행동 차례');expect(g).toEqual(before);
+  g.battle!.turn='player';const queued=dispatch(g,{kind:'attack',count:1}).game;
+  expect(()=>dispatch(queued,{kind:'potion',item:'red'})).toThrow('플레이어 행동 차례')
+ })
+ it('이전 저장에 예약된 물약 명령도 턴을 넘기지 않음',()=>{
+  const g=battle(fresh());g.hp=1;g.battle!.turn='player';g.battle!.command={kind:'potion',item:'red'};
+  const next=dispatch(validateGame(g),{kind:'step'}).game;
+  expect(next.stack.red).toBe(9);expect(next.hp).toBeGreaterThan(1);expect(isPlayerTurn(next)).toBe(true)
+ })
+})
