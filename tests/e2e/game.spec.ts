@@ -1,10 +1,69 @@
-import {test,expect} from '@playwright/test'
+import {test,expect,type Page} from '@playwright/test'
 test('new slot, initial stats, field navigation, map, save and reopen',async({page})=>{
  await page.goto('/');await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('플레이 테스트');await page.getByRole('button',{name:'새 모험 시작'}).click();await expect(page.getByRole('heading',{name:'새벽섬 마을',level:1})).toBeVisible();await expect(page.locator('header')).toContainText('Lv. 1')
  await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible();await expect(page.locator('.grid .tile')).toHaveCount(9)
  await page.getByRole('button',{name:'전체 지도',exact:true}).click();await expect(page.locator('.map-cell')).toHaveCount(900);await page.locator('.modal-head button').click()
  await page.reload();await expect(page.getByRole('heading',{name:'새벽섬 연대기'})).toBeVisible();await page.getByRole('button',{name:/플레이 테스트/}).click();await expect(page.getByRole('heading',{name:'새벽섬 초원'})).toBeVisible()
 })
-test('mobile layout has touch controls without horizontal overflowing viewport',async({page})=>{
- await page.setViewportSize({width:390,height:844});await page.goto('/');await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('모바일');await page.getByRole('button',{name:'새 모험 시작'}).click();await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click();await expect(page.locator('.mobile-nav')).toBeVisible();expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);await page.screenshot({path:'test-results/mobile.png',fullPage:true})
+async function fitsViewport(page:Page){
+ const dim=await page.evaluate(()=>({width:document.documentElement.scrollWidth,height:document.documentElement.scrollHeight,vw:window.innerWidth,vh:window.innerHeight}))
+ expect(dim.width).toBeLessThanOrEqual(dim.vw+1)
+ expect(dim.height).toBeLessThanOrEqual(dim.vh+1)
+}
+async function visibleWithinScreen(page:Page,selector:string){
+ const box=await page.locator(selector).boundingBox()
+ const size=page.viewportSize()!
+ expect(box).not.toBeNull()
+ expect(box!.x).toBeGreaterThanOrEqual(-1)
+ expect(box!.y).toBeGreaterThanOrEqual(-1)
+ expect(box!.x+box!.width).toBeLessThanOrEqual(size.width+1)
+ expect(box!.y+box!.height).toBeLessThanOrEqual(size.height+1)
+}
+for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,height:844},{width:430,height:932}]){
+ test(`mobile ${viewport.width}x${viewport.height}: town, field, map and combat stay in the viewport`,async({page})=>{
+  await page.setViewportSize(viewport)
+  await page.addInitScript(()=>{
+   const original=crypto.getRandomValues.bind(crypto)
+   Object.defineProperty(crypto,'getRandomValues',{value:(buffer:Uint32Array)=>{
+    if(buffer instanceof Uint32Array&&buffer.length===1){buffer[0]=1;return buffer}
+    return original(buffer)
+   }})
+  })
+  await page.goto('/')
+  await fitsViewport(page)
+  await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('모바일')
+  await page.getByRole('button',{name:'새 모험 시작'}).click()
+  await expect(page.getByRole('heading',{name:'새벽섬 마을',level:1})).toBeVisible()
+  await fitsViewport(page)
+  await visibleWithinScreen(page,'.mobile-nav')
+  await visibleWithinScreen(page,'.center .shop-actions:last-child')
+  await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
+  await expect(page.locator('.grid .tile')).toHaveCount(9)
+  await fitsViewport(page)
+  for(const selector of ['header','.grid','.local-actions','.potions','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
+  expect(await page.locator('.center').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
+  if(viewport.width===390) await page.screenshot({path:'test-results/mobile-field.png'})
+  await page.getByRole('button',{name:'전체 지도',exact:true}).click()
+  await expect(page.locator('.map-cell')).toHaveCount(900)
+  await expect.poll(()=>page.locator('.map-scroll').evaluate(el=>el.scrollWidth-el.clientWidth)).toBeLessThanOrEqual(1)
+  await expect.poll(()=>page.locator('.map-scroll').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
+  await fitsViewport(page)
+  await page.locator('.modal-head button').click()
+  await page.locator('.grid button[class*="grade-"]').first().click()
+  await expect(page.locator('.combat')).toBeVisible()
+  await fitsViewport(page)
+  for(const selector of ['.enemy','.attack-buttons','.potions','.battle-controls > button','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
+  expect(await page.locator('.center').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
+  if(viewport.width===390) await page.screenshot({path:'test-results/mobile-combat.png'})
+ })
+}
+test('landscape mobile shows navigation and both panels without page overflow',async({page})=>{
+ await page.setViewportSize({width:667,height:375})
+ await page.goto('/')
+ await page.getByRole('textbox',{name:'캐릭터 이름'}).fill('가로')
+ await page.getByRole('button',{name:'새 모험 시작'}).click()
+ await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
+ await expect(page.locator('.grid .tile')).toHaveCount(9)
+ await fitsViewport(page)
+ for(const selector of ['header','.center','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
 })
