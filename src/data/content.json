@@ -85,7 +85,8 @@
           ]
         }
       ],
-      "type": "evasion"
+      "type": "evasion",
+      "aggressive": false
     },
     "moth": {
       "id": "moth",
@@ -102,7 +103,8 @@
           ]
         }
       ],
-      "type": "accuracy"
+      "type": "accuracy",
+      "aggressive": false
     },
     "rat": {
       "id": "rat",
@@ -119,7 +121,8 @@
           ]
         }
       ],
-      "type": "evasion"
+      "type": "evasion",
+      "aggressive": false
     },
     "goblin": {
       "id": "goblin",
@@ -136,7 +139,8 @@
           ]
         }
       ],
-      "type": "health"
+      "type": "health",
+      "aggressive": true
     },
     "wolf": {
       "id": "wolf",
@@ -144,7 +148,8 @@
       "baseLevel": 4,
       "sprite": "wolf",
       "loot": [],
-      "type": "evasion"
+      "type": "evasion",
+      "aggressive": true
     },
     "orc": {
       "id": "orc",
@@ -152,7 +157,8 @@
       "baseLevel": 6,
       "sprite": "orc",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "bones": {
       "id": "bones",
@@ -160,7 +166,8 @@
       "baseLevel": 5,
       "sprite": "skeleton",
       "loot": [],
-      "type": "balanced"
+      "type": "balanced",
+      "aggressive": true
     },
     "ghoul": {
       "id": "ghoul",
@@ -168,7 +175,8 @@
       "baseLevel": 9,
       "sprite": "skeleton",
       "loot": [],
-      "type": "balanced"
+      "type": "balanced",
+      "aggressive": true
     },
     "bandit": {
       "id": "bandit",
@@ -176,7 +184,8 @@
       "baseLevel": 10,
       "sprite": "orc",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "troll": {
       "id": "troll",
@@ -184,7 +193,8 @@
       "baseLevel": 14,
       "sprite": "goblin",
       "loot": [],
-      "type": "health"
+      "type": "health",
+      "aggressive": true
     },
     "scarab": {
       "id": "scarab",
@@ -192,7 +202,8 @@
       "baseLevel": 12,
       "sprite": "insect",
       "loot": [],
-      "type": "accuracy"
+      "type": "accuracy",
+      "aggressive": true
     },
     "ant": {
       "id": "ant",
@@ -200,7 +211,8 @@
       "baseLevel": 16,
       "sprite": "insect",
       "loot": [],
-      "type": "accuracy"
+      "type": "accuracy",
+      "aggressive": true
     },
     "ogre": {
       "id": "ogre",
@@ -208,7 +220,8 @@
       "baseLevel": 20,
       "sprite": "orc",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "wraith": {
       "id": "wraith",
@@ -216,7 +229,8 @@
       "baseLevel": 22,
       "sprite": "skeleton",
       "loot": [],
-      "type": "balanced"
+      "type": "balanced",
+      "aggressive": true
     },
     "drake": {
       "id": "drake",
@@ -224,7 +238,8 @@
       "baseLevel": 28,
       "sprite": "dragon",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "golem": {
       "id": "golem",
@@ -232,7 +247,8 @@
       "baseLevel": 32,
       "sprite": "golem",
       "loot": [],
-      "type": "health"
+      "type": "health",
+      "aggressive": true
     },
     "boss_island": {
       "id": "boss_island",
@@ -240,7 +256,8 @@
       "baseLevel": 9,
       "sprite": "wolf",
       "loot": [],
-      "type": "evasion"
+      "type": "evasion",
+      "aggressive": true
     },
     "boss_crypt": {
       "id": "boss_crypt",
@@ -248,7 +265,8 @@
       "baseLevel": 12,
       "sprite": "skeleton",
       "loot": [],
-      "type": "balanced"
+      "type": "balanced",
+      "aggressive": true
     },
     "boss_keep": {
       "id": "boss_keep",
@@ -256,7 +274,8 @@
       "baseLevel": 25,
       "sprite": "orc",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "boss_ant": {
       "id": "boss_ant",
@@ -264,7 +283,8 @@
       "baseLevel": 24,
       "sprite": "insect",
       "loot": [],
-      "type": "accuracy"
+      "type": "accuracy",
+      "aggressive": true
     },
     "boss_wyrm": {
       "id": "boss_wyrm",
@@ -272,7 +292,8 @@
       "baseLevel": 35,
       "sprite": "dragon",
       "loot": [],
-      "type": "attack"
+      "type": "attack",
+      "aggressive": true
     },
     "boss_abyss": {
       "id": "boss_abyss",
@@ -280,7 +301,8 @@
       "baseLevel": 44,
       "sprite": "golem",
       "loot": [],
-      "type": "health"
+      "type": "health",
+      "aggressive": true
     }
   },
   "regions": {
@@ -1500,22 +1522,6 @@
       "qty": [
         1,
         5
-      ]
-    },
-    {
-      "item": "red",
-      "rate": 500,
-      "qty": [
-        1,
-        3
-      ]
-    },
-    {
-      "item": "red",
-      "rate": 100,
-      "qty": [
-        1,
-        2
       ]
     },
     {

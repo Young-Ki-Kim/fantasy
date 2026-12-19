@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest'
-import {B,regions,items,monsters} from '../src/data/catalog'
+import {B,regions,items,monsters,commonLoot} from '../src/data/catalog'
 import {gradeFrom,hitChance,armorDEF,enhancementChance,playerStats,requiredEXP,monsterStats,monsterAllocation} from '../src/engine/stats'
 import {newGame,dispatch,addItem,resolveAttack,advanceBattle,startBattle,isPlayerTurn} from '../src/engine/game'
 import {enter,idx,opposite,makeMob,reveal} from '../src/engine/map'
@@ -52,7 +52,7 @@ describe('교대 전투 및 골드 강화',()=>{
  it('초기 능력치 및 전 부위 자동 장착',()=>{const g=fresh(),s=playerStats(g);expect([g.hp,g.gold,s.str,s.dex,s.agi,s.con,s.atk,s.hit,s.dodge,s.def]).toEqual([10,0,1,1,1,10,2,1,1,0]);expect(Object.keys(g.equip)).toHaveLength(6);expect(requiredEXP(50)).toBe(35355)})
  it('몬스터 누적 분배 총합, 특화 비율과 성장',()=>{for(const type of ['attack','accuracy','evasion','health','balanced'] as const){for(let lv=1;lv<100;lv++)expect(Object.values(monsterAllocation(lv,type)).reduce((a,b)=>a+b,0)).toBe(lv-1)}expect(monsterAllocation(101,'attack')).toEqual({str:40,dex:20,agi:20,con:20})})
  it('D안 명중과 최소 피해',()=>{expect(hitChance(1,1)).toBe(60);expect(hitChance(1,1000)).toBe(5);expect(hitChance(1000,1)).toBe(95);const s=playerStats(fresh());let crit=false,miss=false;for(let seed=1;seed<1000;seed++){const a=resolveAttack({rng:seed},s,{...s,def:100});expect(a.damage).toBe(a.hit?1:0);if(a.critical)crit=true;if(!a.hit)miss=true}expect(crit&&miss).toBe(true)})
- it('양측 선공 가능, 동률 재판정 및 적 행동 후 교대',()=>{const g=battle(fresh());expect(g.battle!.initiative.player).not.toBe(g.battle!.initiative.monster);g.battle!.turn='monster';expect(isPlayerTurn(g)).toBe(false);expect(()=>dispatch(g,{kind:'attack',count:1})).toThrow();const r=dispatch(g,{kind:'step'});expect(r.logs.some(l=>l.combat?.actor==='monster')).toBe(true);expect(isPlayerTurn(r.game)).toBe(true);const q=dispatch(r.game,{kind:'attack',count:1}).game;expect(isPlayerTurn(q)).toBe(false);expect(dispatch(q,{kind:'step'}).game.battle?.turn).toBe('monster')})
+ it('양측 선공 가능, 동률 재판정 및 적 행동 후 교대',()=>{const g=battle(fresh(),true);expect(g.battle!.initiative!.player).not.toBe(g.battle!.initiative!.monster);g.battle!.initiative={player:1,monster:20};g.battle!.turn='monster';expect(isPlayerTurn(g)).toBe(false);expect(()=>dispatch(g,{kind:'attack',count:1})).toThrow();const r=dispatch(g,{kind:'step'});expect(r.logs.some(l=>l.combat?.actor==='monster')).toBe(true);expect(isPlayerTurn(r.game)).toBe(true);const q=dispatch(r.game,{kind:'attack',count:1}).game;expect(isPlayerTurn(q)).toBe(false);expect(dispatch(q,{kind:'step'}).game.battle?.turn).toBe('monster')})
  it('골드 강화 동일 확률 및 경계, 100G 차감',()=>{for(let k=0;k<40;k++)expect(enhancementChance(k)).toBe(Math.max(10,100-10*Math.floor(k/3)));let g=fresh();g.gold=200;for(const id of [g.equip.weapon!,g.equip.body!])g=dispatch(g,{kind:'enhance',id}).game;expect(g.gold).toBe(0);expect(playerStats(g).atk).toBe(3);expect(playerStats(g).def).toBe(1);expect(()=>dispatch(g,{kind:'enhance',id:g.equip.weapon!})).toThrow('골드 부족')})
  it('실패 시 비용만 차감',()=>{let failed=false;for(let seed=1;seed<100&&!failed;seed++){let g=fresh();g.gold=100;g.rng=seed;g.gear[0].enh=30;const r=dispatch(g,{kind:'enhance',id:g.gear[0].id}).game;if(r.gear[0].enh===30){failed=true;expect(r.gold).toBe(0)}}expect(failed).toBe(true)})
  it('드롭 옵션 및 물약 11~30%, 1 HP 최소',()=>{const g=fresh();addItem(g,'sword',1,'drop',10);expect(g.gear.at(-1)!.hit).toBeLessThan(10);addItem(g,'cloth',1,'drop',10);expect(g.gear.at(-1)!.hp).toBeLessThan(10);g.lv=91;g.points=90;g.hp=1;const r=dispatch(g,{kind:'potion',item:'red'}).game;expect(r.hp-1).toBeGreaterThanOrEqual(11);expect(r.hp-1).toBeLessThanOrEqual(30);expect(r.stack.red).toBe(9)})
@@ -62,23 +62,48 @@ describe('교대 전투 및 골드 강화',()=>{
 
 
 describe('전투 중 보조 물약 행동',()=>{
- it('물약 즉시 회복, 소모 후 같은 차례와 라운드 유지, 공격 가능',()=>{
-  const g=battle(fresh());g.hp=1;g.battle!.turn='player';const round=g.battle!.round,target=g.battle!.target,enemy=structuredClone(g.map!.cells[target]);
+ it('턴당 한 번 즉시 회복하고 공격 가능, 다음 내 차례 초기화',()=>{
+  const g=battle(fresh(),true);g.hp=1;g.gear.find(e=>e.id===g.equip.body)!.enh=100;g.battle!.initiative={player:20,monster:1};g.battle!.turn='player';
+  const round=g.battle!.round,target=g.battle!.target,enemy=structuredClone(g.map!.cells[target]);
   const first=dispatch(g,{kind:'potion',item:'red'}).game;
-  expect(first.hp).toBeGreaterThan(g.hp);expect(first.stack.red).toBe(9);expect(first.battle!.round).toBe(round);expect(first.battle!.command).toBeNull();expect(isPlayerTurn(first)).toBe(true);expect(first.map!.cells[target]).toEqual(enemy);
-  const second=dispatch(first,{kind:'potion',item:'red'}).game;
-  expect(second.stack.red).toBe(8);expect(second.battle!.stats!.potions).toBe(2);expect(second.battle!.stats!.healed).toBe(second.hp-g.hp);expect(isPlayerTurn(validateGame(second))).toBe(true);
-  const attack=dispatch(second,{kind:'attack',count:1}).game;expect(attack.battle!.command?.kind).toBe('attack');expect(dispatch(attack,{kind:'step'}).game.battle?.turn).toBe('monster')
+  expect(first.hp).toBeGreaterThan(g.hp);expect(first.stack.red).toBe(9);expect(first.battle!.round).toBe(round);expect(first.battle!.potionUsed).toBe(true);expect(isPlayerTurn(first)).toBe(true);expect(first.map!.cells[target]).toEqual(enemy);
+  const restored=validateGame(first);expect(()=>dispatch(restored,{kind:'potion',item:'red'})).toThrow('이미 사용했습니다');expect(restored.stack.red).toBe(9);
+  const attack=dispatch(restored,{kind:'attack',count:1}).game;expect(attack.battle!.command?.kind).toBe('attack');
+  const enemyTurn=dispatch(attack,{kind:'step'}).game;expect(enemyTurn.battle!.turn).toBe('monster');expect(enemyTurn.battle!.round).toBe(round);
+  const next=dispatch(enemyTurn,{kind:'step'}).game;expect(next.battle!.turn).toBe('player');expect(next.battle!.round).toBe(round+1);expect(next.battle!.potionUsed).toBe(false);
+  const second=dispatch(next,{kind:'potion',item:'red'}).game;expect(second.stack.red).toBe(8);expect(second.battle!.stats!.potions).toBe(2)
  })
  it('몬스터 턴과 공격 대기 중 물약 사용 불가, 이전 상태 유지',()=>{
-  const g=battle(fresh());g.hp=1;g.battle!.turn='monster';
+  const g=battle(fresh(),true);g.hp=1;g.battle!.turn='monster';
   const before=structuredClone(g);expect(()=>dispatch(g,{kind:'potion',item:'red'})).toThrow('플레이어 행동 차례');expect(g).toEqual(before);
   g.battle!.turn='player';const queued=dispatch(g,{kind:'attack',count:1}).game;
   expect(()=>dispatch(queued,{kind:'potion',item:'red'})).toThrow('플레이어 행동 차례')
  })
- it('이전 저장에 예약된 물약 명령도 턴을 넘기지 않음',()=>{
+ it('이전 예약 물약을 처리해도 턴 유지 및 사용 제한 기록',()=>{
   const g=battle(fresh());g.hp=1;g.battle!.turn='player';g.battle!.command={kind:'potion',item:'red'};
   const next=dispatch(validateGame(g),{kind:'step'}).game;
-  expect(next.stack.red).toBe(9);expect(next.hp).toBeGreaterThan(1);expect(isPlayerTurn(next)).toBe(true)
+  expect(next.stack.red).toBe(9);expect(next.hp).toBeGreaterThan(1);expect(isPlayerTurn(next)).toBe(true);expect(next.battle!.potionUsed).toBe(true)
+ })
+})
+describe('선제 공격·라운드 및 파생 능력치',()=>{
+ it('비선공 3종은 플레이어 첫 공격 후에만 양측 D20 판정',()=>{
+  expect(Object.values(monsters).filter(d=>!d.aggressive).map(d=>d.id).sort()).toEqual(['hare','moth','rat'])
+  const g=battle(fresh());expect(g.battle!.initiative).toBeNull();expect(g.battle!.turn).toBe('player');
+  const queued=dispatch(validateGame(g),{kind:'attack',count:1}).game;
+  const r=dispatch(queued,{kind:'step'});expect(r.game.battle!.initiative).not.toBeNull();const x=r.game.battle!.initiative!;
+  expect(x.player).not.toBe(x.monster);expect(r.game.battle!.turn).toBe(x.player>x.monster?'player':'monster');expect(r.game.battle!.round).toBe(1);expect(r.game.battle!.stats!.attacks).toBe(1)
+ })
+ it('몬스터 선공도 양측 행동 후 라운드 증가',()=>{
+  const g=battle(fresh(),true);g.battle!.initiative={player:1,monster:20};g.battle!.turn='monster';g.gear.find(e=>e.id===g.equip.body)!.enh=100;
+  const p=dispatch(g,{kind:'step'}).game;expect(p.battle!.turn).toBe('player');expect(p.battle!.round).toBe(1);
+  const m=dispatch(dispatch(p,{kind:'attack',count:1}).game,{kind:'step'}).game;expect(m.battle!.turn).toBe('monster');expect(m.battle!.round).toBe(2)
+ })
+ it('몬스터는 STR만 ATK에 적용, 기본 DEF 0; 물약 공통 드롭 단일 판정',()=>{
+  const s=monsterStats({id:'mob',def:'hare',lv:1,grade:'NORMAL',unique:false,hp:10});expect([s.atk,s.str,s.def]).toEqual([1,1,0]);expect(commonLoot.filter(l=>l.item==='red')).toEqual([{item:'red',rate:2000,qty:[1,5]}])
+ })
+ it('이전 v2 진행 중 전투는 주사위와 차례 유지, 사용한 물약 복구',()=>{
+  const g=battle(fresh(),true);g.battle!.initiative={player:1,monster:20};g.battle!.round=2;g.battle!.turn='player';g.battle!.stats!.last={actor:'player',kind:'heal',amount:1};
+  const legacy=JSON.parse(JSON.stringify(g));delete legacy.battle.potionUsed;const migrated=validateGame(legacy);
+  expect(migrated.battle!.initiative).toEqual(g.battle!.initiative);expect(migrated.battle!.round).toBe(1);expect(migrated.battle!.turn).toBe('player');expect(migrated.battle!.potionUsed).toBe(true)
  })
 })

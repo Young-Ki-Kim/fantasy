@@ -26,13 +26,13 @@ function migrate(input:unknown):unknown{
  // Deleted scrolls are converted at their old sale value; no conversion of obsolete shields.
  g.gold+=(g.stack.enhance_w??0)*500+(g.stack.enhance_a??0)*250;g.stack=stack
  if(g.map){for(const c of [...g.map.cells,...Object.values(g.map.seen)] as any[])if(c?.kind==='MONSTER')c.mob.hp=Math.min(c.mob.hp,monsterStats(c.mob).maxHP)}
- if(g.battle){const b=g.battle;const turn=b.queue?.[0]==='monster'?'monster':'player';g.battle={turn,round:1,initiative:turn==='player'?{player:20,monster:1}:{player:1,monster:20},target:b.target,command:null,stats:b.stats}}
+ if(g.battle){const b=g.battle;const turn=b.queue?.[0]==='monster'?'monster':'player';g.battle={turn,round:1,initiative:turn==='player'?{player:20,monster:1}:{player:1,monster:20},potionUsed:false,target:b.target,command:null,stats:b.stats}}
  if(g.battleReport){const loot:Record<string,number>={};for(const [id,n] of Object.entries(g.battleReport.loot)){const k=legacyItems[id]??id;if(items[k])loot[k]=(loot[k]??0)+Number(n)}g.battleReport.loot=loot}
  g.hp=Math.min(g.hp,playerStats(g).maxHP)
  return g
 }
 export function validateGame(input:unknown):Game{
- check(input&&typeof input==='object','형식');const g=migrate(input) as Game
+ check(input&&typeof input==='object','형식');const g=structuredClone(migrate(input)) as Game
  check(g.version===2,'버전');check(typeof g.id==='string'&&typeof g.name==='string'&&g.name.length>0,'캐릭터')
  check(int(g.lv,1)&&int(g.exp,0)&&g.exp<requiredEXP(g.lv)&&int(g.hp,1)&&int(g.gold,0),'능력치')
  check(g.allocation&&attributes.every(k=>int(g.allocation[k],0))&&int(g.points,0)&&attributes.reduce((n,k)=>n+g.allocation[k],0)+g.points===g.lv-1,'능력치 분배');
@@ -51,7 +51,13 @@ export function validateGame(input:unknown):Game{
  const mobIds=new Set<string>();for(const c of m.cells){if(!c)continue;check(['EXIT','STAIRS','PORTAL','NPC','MONSTER','CHEST'].includes(c.kind),'객체');if(c.kind==='EXIT')check(r.exits[c.dir]===c.to&&g.floor<=1,'출입구');if(c.kind==='STAIRS')check(r.kind==='dungeon'&&Math.abs(c.to-g.floor)===1&&int(c.to,1,r.spawns.length),'계단');if(c.kind==='PORTAL')check(c.key===portalKey(g.region,g.floor),'포탈');if(c.kind==='MONSTER'){const a=c.mob;check(a&&monsters[a.def]&&B.grades[a.grade]&&!mobIds.has(a.id)&&int(a.lv,1)&&a.lv===monsters[a.def].baseLevel+r.bonus+B.grades[a.grade].lv&&int(a.hp,1,monsterStats(a).maxHP),'몬스터');mobIds.add(a.id)}}
  check(m.seen&&typeof m.seen==='object'&&Object.keys(m.seen).every(x=>int(Number(x),0,size*size-1)),'시야')
  if(m.visited!==undefined)check(Array.isArray(m.visited)&&new Set(m.visited).size===m.visited.length&&m.visited.every(i=>int(i,0,size*size-1)&&Object.hasOwn(m.seen,i)),'방문 기록')
- if(g.battle){const b=g.battle;check(b.target===idx(m,m.pos)&&m.cells[b.target]?.kind==='MONSTER'&&['player','monster'].includes(b.turn)&&int(b.round,1)&&b.initiative&&int(b.initiative.player,1,20)&&int(b.initiative.monster,1,20)&&b.initiative.player!==b.initiative.monster,'전투 차례');if(b.stats!==undefined)check(validBattleStats(b.stats),'전투 통계');if(b.command){const c=b.command;check(b.turn==='player'&&(c.kind==='attack'?c.remaining===1:c.kind==='potion'?!!B.potions[c.item as keyof typeof B.potions]&&g.stack[c.item]>0:c.kind==='return'&&g.stack.return>0),'전투 명령')}}
+ if(g.battle){const b=g.battle;
+ // Older v2 battles already rolled initiative; preserve their turn and do not grant another opening strike.
+ if(b.potionUsed===undefined){b.potionUsed=b.turn==='player'&&b.stats?.last?.actor==='player'&&b.stats.last.kind==='heal';if(b.potionUsed&&b.command?.kind==='potion')b.command=null;if(b.initiative&&b.initiative.monster>b.initiative.player&&b.turn==='player'&&b.round>1)b.round--}
+ const cell=m.cells[b.target]
+ const opening=b.initiative===null&&cell?.kind==='MONSTER'&&!monsters[cell.mob.def].aggressive&&b.turn==='player'&&b.round===1
+ const contested=!!b.initiative&&int(b.initiative.player,1,20)&&int(b.initiative.monster,1,20)&&b.initiative.player!==b.initiative.monster
+ check(b.target===idx(m,m.pos)&&cell?.kind==='MONSTER'&&['player','monster'].includes(b.turn)&&int(b.round,1)&&typeof b.potionUsed==='boolean'&&(opening||contested),'전투 차례');if(b.stats!==undefined)check(validBattleStats(b.stats),'전투 통계');if(b.command){const c=b.command;check(b.turn==='player'&&(c.kind==='attack'?c.remaining===1:c.kind==='potion'?!b.potionUsed&&!!B.potions[c.item as keyof typeof B.potions]&&g.stack[c.item]>0:c.kind==='return'&&g.stack.return>0),'전투 명령')}}
  }
  return structuredClone(g)
 }

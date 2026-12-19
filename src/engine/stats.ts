@@ -26,4 +26,4 @@ export function monsterAllocation(lv:number,type:keyof typeof B.mobWeights):Attr
  for(let i=0;i<left;i++)a[order[i]]++
  return Object.fromEntries(attributes.map((k,i)=>[k,a[i]])) as Attributes
 }
-export function monsterStats(m:Mob):Stats{return derive(m.lv,baseStats(m.lv,monsterAllocation(m.lv,monsters[m.def].type)),1)}
+export function monsterStats(m:Mob):Stats{return derive(m.lv,baseStats(m.lv,monsterAllocation(m.lv,monsters[m.def].type)))}
