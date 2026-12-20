@@ -286,3 +286,39 @@
  .map-controls button{min-height:30px}
  .map-legend{gap:3px 8px}
 }
+
+/* Read-only mobile minimap shares the existing log panel, never covers the movement grid. */
+.log-main{display:flex;flex-direction:column;min-width:0;min-height:0}
+.mini-map{display:none}
+@media (max-width:800px),(max-width:1100px) and (orientation:landscape) and (max-height:500px){
+ .log-main{flex:1;overflow:hidden}
+ .log.has-minimap{flex-direction:row;align-items:stretch;gap:5px}
+ .mini-map{display:flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;width:auto;height:100%;max-width:clamp(80px,27vw,120px);max-height:120px;aspect-ratio:1;min-height:0;padding:2px;background:#101719;border:1px solid #516965;border-radius:5px;overflow:hidden;touch-action:manipulation}
+ .mini-map canvas{width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;image-rendering:pixelated;pointer-events:none}
+}
+
+/* Town sale dialog: same price as the engine, list scroll independent from the page. */
+.sale-price{color:#e6c47c;font-variant-numeric:tabular-nums;font-weight:650}
+.sell-panel{display:flex;flex-direction:column;gap:9px;min-width:0;min-height:0}
+.sale-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px;border:1px solid #405552;border-radius:6px;background:#142122}
+.sale-summary>span{min-width:0;overflow-wrap:anywhere}
+.sale-summary button{flex-shrink:0}
+.sale-hint{font-size:12px}
+.sale-list{max-height:min(48dvh,440px);overflow:auto;overscroll-behavior:contain;padding-right:3px}
+.sale-list h3{margin:7px 0}
+.sale-row{display:grid;align-items:center;gap:7px;padding:7px 1px;border-bottom:1px solid var(--line);min-width:0}
+.sale-gear{grid-template-columns:24px 28px minmax(0,1fr) auto}
+.sale-stack{grid-template-columns:28px minmax(0,1fr) 64px auto}
+.sale-row .sprite.small{width:28px;max-width:100%;height:auto}
+.sale-info{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:anywhere}
+.sale-row input[type=checkbox]{width:19px;height:19px;margin:0;accent-color:#c5a65d}
+.sale-row input[type=number]{width:100%;padding:7px 3px;text-align:center}
+.sale-row button{padding:6px 10px}
+@media(max-width:800px),(max-width:1100px) and (orientation:landscape) and (max-height:500px){
+ .sale-row{gap:5px;padding:6px 0;font-size:12px}
+ .sale-stack{grid-template-columns:23px minmax(0,1fr) 54px auto}
+ .sale-gear{grid-template-columns:24px 23px minmax(0,1fr) auto}
+ .sale-row button,.sale-summary button{min-height:40px;padding:5px 7px}
+ .sale-row .sprite.small{width:23px}
+ .sale-list{max-height:min(48dvh,440px)}
+}

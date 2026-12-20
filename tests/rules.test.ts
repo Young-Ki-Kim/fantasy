@@ -1,6 +1,6 @@
 import {describe,it,expect} from 'vitest'
 import {B,regions,items,monsters,commonLoot,typeLoot,randomGearLoot} from '../src/data/catalog'
-import {gradeFrom,hitChance,armorDEF,enhancementChance,playerStats,requiredEXP,monsterStats,monsterAllocation} from '../src/engine/stats'
+import {gradeFrom,hitChance,armorDEF,enhancementChance,playerStats,requiredEXP,monsterStats,monsterAllocation,sellPrice} from '../src/engine/stats'
 import {newGame,dispatch,addItem,resolveAttack,advanceBattle,startBattle,isPlayerTurn,applyRandomGear} from '../src/engine/game'
 import {enter,idx,opposite,makeMob,reveal} from '../src/engine/map'
 import {integer} from '../src/engine/dice'
@@ -169,5 +169,42 @@ describe('지역·유형·등급별 드롭 보완',()=>{
    if(drops.length){found=true;expect(drops[0].hit+drops[0].hp).toBeLessThan(4)}
   }
   expect(found).toBe(true)
+ })
+})
+
+
+describe('마을 판매 및 가격',()=>{
+ it('공통 가격 함수, 장비 복수 판매와 소비품 수량 판매, 로그와 잔액 일치',()=>{
+  let g=fresh();expect(['sword','cloth','legs','helmet','gloves','boots','red','return'].map(sellPrice)).toEqual([500,500,250,250,250,250,25,50])
+  addItem(g,'sword',1,'drop',10);addItem(g,'helmet',1,'drop',10)
+  const [weapon,helmet]=g.gear.slice(-2);weapon.enh=5
+  const result=dispatch(g,{kind:'sellGear',ids:[weapon.id,helmet.id]});g=result.game
+  expect(g.gold).toBe(750);expect(g.gear).toHaveLength(6);expect(result.logs.map(x=>x.text)).toEqual(['검 판매 · 골드 +500','투구 판매 · 골드 +250'])
+  const r=dispatch(g,{kind:'sellStack',item:'red',count:3});expect(r.game.gold).toBe(825);expect(r.game.stack.red).toBe(7);expect(r.logs[0].text).toBe('HP 회복 물약 ×3 판매 · 골드 +75')
+ })
+ it('착용·잠금·중복·수량 오류 및 마을 밖 판매 차단, 실패한 원본 보존',()=>{
+  const g=fresh();addItem(g,'sword',2,'drop',1);const [extra,locked]=g.gear.slice(-2);locked.locked=true
+  const before=structuredClone(g)
+  expect(()=>dispatch(g,{kind:'sellGear',ids:[extra.id,g.equip.weapon!]})).toThrow()
+  expect(()=>dispatch(g,{kind:'sellGear',ids:[locked.id]})).toThrow()
+  expect(()=>dispatch(g,{kind:'sellGear',ids:[extra.id,extra.id]})).toThrow()
+  expect(()=>dispatch(g,{kind:'sellStack',item:'red',count:11})).toThrow()
+  expect(g).toEqual(before)
+  enter(g,'START_FIELD',0);const field=structuredClone(g)
+  expect(()=>dispatch(g,{kind:'sellGear',ids:[extra.id]})).toThrow('마을에서만')
+  expect(()=>dispatch(g,{kind:'sellStack',item:'red',count:1})).toThrow('마을에서만')
+  expect(g).toEqual(field)
+ })
+})
+
+describe('마을 전용 강화',()=>{
+ it('마을은 강화 가능, 필드/던전은 골드·장비·난수 변화 없이 차단',()=>{
+  const g=fresh();g.gold=1000
+  expect(dispatch(g,{kind:'enhance',id:g.equip.weapon!}).game.gold).toBe(900)
+  for(const [region,floor] of [['START_FIELD',0],['START_DUNGEON',1]] as const){
+   const outside=structuredClone(g);enter(outside,region,floor);const before=structuredClone(outside)
+   expect(()=>dispatch(outside,{kind:'enhance',id:outside.equip.weapon!})).toThrow('강화는 마을에서만')
+   expect(outside).toEqual(before)
+  }
  })
 })

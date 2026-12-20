@@ -1,5 +1,5 @@
 import {test,expect,type Page} from '@playwright/test'
-import {newGame,startBattle,resolveAttack} from '../../src/engine/game'
+import {newGame,startBattle,resolveAttack,addItem} from '../../src/engine/game'
 import {enter,idx} from '../../src/engine/map'
 import {monsters} from '../../src/data/catalog'
 import {playerStats,monsterStats} from '../../src/engine/stats'
@@ -53,13 +53,17 @@ for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,
   await fitsViewport(page)
   await visibleWithinScreen(page,'.mobile-nav')
   await visibleWithinScreen(page,'.center .shop-actions:last-child')
+  await expect(page.locator('.mini-map')).toHaveCount(0)
   await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
   await expect(page.locator('.grid .tile')).toHaveCount(25);await expect(page.locator('.grid button.adjacent')).toHaveCount(8);await expect(page.locator('.grid .observed')).toHaveCount(16);await expect(page.locator('.grid .observed button')).toHaveCount(0)
   await fitsViewport(page)
   for(const selector of ['header','.grid','.local-actions','.potions','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
   expect(await page.locator('.center').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
+  await expect(page.locator('.mini-map')).toBeVisible();await visibleWithinScreen(page,'.mini-map')
+  const gridBox=(await page.locator('.grid').boundingBox())!,miniBox=(await page.locator('.mini-map').boundingBox())!
+  expect(miniBox.y).toBeGreaterThanOrEqual(gridBox.y+gridBox.height-1)
   if(viewport.width===390) await page.screenshot({path:'test-results/mobile-field.png'})
-  await page.getByRole('button',{name:'전체 지도',exact:true}).click()
+  await page.getByRole('button',{name:'미니맵 · 전체 지도 열기'}).click()
   await expect(page.locator('.map-cell')).toHaveCount(900)
   await page.getByRole('button',{name:'전체 보기',exact:true}).click()
   const area=(await page.locator('.map-scroll').boundingBox())!,whole=(await page.locator('.whole-map').boundingBox())!
@@ -71,6 +75,7 @@ for(const viewport of [{width:320,height:568},{width:360,height:640},{width:390,
   await page.locator('.modal-head button').click()
   await page.locator('.grid button[class*="grade-"]').first().click()
   await expect(page.locator('.combat')).toBeVisible()
+  await expect(page.locator('.mini-map')).toHaveCount(0)
   await fitsViewport(page)
   for(const selector of ['.enemy','.attack-buttons','.potions','.battle-controls > button','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
   expect(await page.locator('.center').evaluate(el=>el.scrollHeight-el.clientHeight)).toBeLessThanOrEqual(1)
@@ -85,7 +90,7 @@ test('landscape mobile shows navigation and both panels without page overflow',a
  await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
  await expect(page.locator('.grid .tile')).toHaveCount(25);await expect(page.locator('.grid button.adjacent')).toHaveCount(8);await expect(page.locator('.grid .observed')).toHaveCount(16);await expect(page.locator('.grid .observed button')).toHaveCount(0)
  await fitsViewport(page)
- for(const selector of ['header','.center','.grid','.local-actions','.potions','.log','.mobile-nav']) await visibleWithinScreen(page,selector)
+ for(const selector of ['header','.center','.grid','.local-actions','.potions','.log','.mobile-nav','.mini-map']) await visibleWithinScreen(page,selector)
 })
 
 test('combat control row remains present and result requires explicit confirmation',async({page})=>{
@@ -103,4 +108,47 @@ test('combat control row remains present and result requires explicit confirmati
  await expect(page.locator('.battle-summary')).toBeVisible()
  await expect(page.locator('.grid')).toHaveCount(0)
  await confirm.click();await expect(page.locator('.grid')).toBeVisible()
+})
+
+
+test('town sale menu: visible unit and total prices, single/bulk gear and stack transactions',async({page})=>{
+ const g=newGame('판매 확인',123,'sale-guard');addItem(g,'sword',2,'drop',1);addItem(g,'helmet',1,'drop',1);g.gear[7].locked=true
+ await page.setViewportSize({width:390,height:844});await page.goto('/')
+ await page.locator('input[type=file]').setInputFiles({name:'sale.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(g))})
+ await page.getByRole('button',{name:'아이템 판매',exact:true}).click()
+ const panel=page.locator('.sell-panel')
+ await expect(panel.locator('.sale-gear')).toHaveCount(2)
+ await expect(panel.locator('.sale-gear').first()).toContainText('500 G')
+ await expect(panel.locator('.sale-gear').last()).toContainText('250 G')
+ await panel.locator('.sale-gear input').first().check()
+ await panel.locator('.sale-gear input').last().check()
+ await expect(panel.locator('.sale-summary').last()).toContainText('750 G')
+ page.once('dialog',d=>d.accept());await panel.getByRole('button',{name:'선택 판매',exact:true}).click()
+ await expect(panel.locator('.sale-gear')).toHaveCount(0);await expect(panel.locator('.sale-summary').first()).toContainText('750 G')
+ const potion=panel.locator('.sale-stack').filter({hasText:'HP 회복 물약'})
+ await potion.getByRole('spinbutton').fill('3');await expect(potion).toContainText('합계 75 G')
+ page.once('dialog',d=>d.accept());await potion.getByRole('button',{name:'판매',exact:true}).click()
+ await expect(potion).toContainText('보유 7개');await expect(panel.locator('.sale-summary').first()).toContainText('825 G')
+ await fitsViewport(page)
+ await page.locator('.modal-head button').click()
+ await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
+ await expect(page.getByRole('button',{name:'아이템 판매',exact:true})).toHaveCount(0);await expect(page.locator('.mini-map')).toBeVisible()
+})
+
+
+test('enhancement controls only in town, field gear details show restriction',async({page})=>{
+ const g=newGame('강화 확인',456,'enhance-town');g.gold=200
+ await page.setViewportSize({width:390,height:844});await page.goto('/')
+ await page.locator('input[type=file]').setInputFiles({name:'enhance.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(g))})
+ await page.getByRole('button',{name:'장비 강화',exact:true}).click()
+ await page.locator('.inventory-list .inv-row button').filter({hasText:'검'}).click()
+ await expect(page.getByRole('button',{name:'강화 시작',exact:true})).toBeEnabled()
+ page.once('dialog',d=>d.accept());await page.getByRole('button',{name:'강화 시작',exact:true}).click()
+ await expect(page.locator('.detail-card h3').first()).toContainText('+1 검')
+ await page.locator('.modal-head button').click()
+ await page.getByRole('button',{name:'↑ 새벽섬 초원'}).click()
+ await page.getByRole('button',{name:'가방',exact:true}).click()
+ await page.locator('.inventory-list .inv-row button').filter({hasText:'검'}).click()
+ await expect(page.getByText('강화는 마을에서만 가능합니다.',{exact:true})).toBeVisible()
+ await expect(page.getByRole('button',{name:'강화 시작',exact:true})).toHaveCount(0)
 })

@@ -6,6 +6,7 @@ export function requiredEXP(lv:number){const l=BigInt(lv);let n=10000n*l*l*l;if(
 export const gradeFrom=(roll:number,floor:number)=>{const [a,b,c]=B.gradeBounds[floor];return roll<=a?'NORMAL':roll<=b?'ELITE':roll<=c?'RARE':'BOSS'}
 export const hitChance=(hit:number,dodge:number)=>Math.max(B.hitMin,Math.min(B.hitMax,Math.round(100*B.hitMultiplier*hit/(B.hitMultiplier*hit+dodge))))
 export const enhancementChance=(current:number)=>Math.max(B.enhancementMin,100-B.enhancementDecrease*Math.floor(current/B.enhancementBand))
+export const sellPrice=(item:string)=>integerSafe(Math.floor(items[item].price*B.sellRate))
 export const armorDEF=(g:Gear)=>integerSafe((items[g.item].def??0)+g.enh)
 export const weaponATK=(g:Gear)=>integerSafe((items[g.item].atk??0)+g.enh)
 export function baseStats(lv:number,allocation:Attributes):Attributes{

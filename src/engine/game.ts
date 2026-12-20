@@ -1,6 +1,6 @@
 import {B,items,monsters,regions,commonLoot,gradeLoot,typeLoot,randomGearLoot} from '../data/catalog'
 import {chance,integer,roll,pick} from './dice'
-import {attributes,enhancementChance,hitChance,integerSafe,monsterStats,playerStats,requiredEXP} from './stats'
+import {attributes,enhancementChance,hitChance,integerSafe,monsterStats,playerStats,requiredEXP,sellPrice} from './stats'
 import {DELTA,enter,idx,inBounds,opposite,reveal} from './map'
 import type {Actor,Attribute,Battle,BattleAction,BattleReport,BattleStats,Dir,Game,Gear,Log,Loot,Mob,Result,Slot,Stats} from './types'
 export type Command=
@@ -126,10 +126,10 @@ export function dispatch(state:Game,c:Command):Result{
  case'equip':equipTo(g,c.id);log(l,`${items[eq(g,c.id).item].name} 착용`);break
  case'unequip':delete g.equip[c.slot];g.hp=Math.min(g.hp,playerStats(g).maxHP);break
  case'allocate':if(!attributes.includes(c.attribute)||g.points<1)throw Error('분배할 능력치 점수가 없습니다');g.points--;g.allocation[c.attribute]=integerSafe(g.allocation[c.attribute]+1);if(c.attribute==='con')g.hp=integerSafe(g.hp+1);break
- case'enhance':{const e=eq(g,c.id);if(g.gold<B.enhancementCost)throw Error('골드 부족');g.gold-=B.enhancementCost;const p=enhancementChance(e.enh);const success=chance(g,p*100);if(success)e.enh=integerSafe(e.enh+1);log(l,`${items[e.item].name} 강화 ${success?'성공':'실패'} · +${e.enh} · -${B.enhancementCost} G`);log(l,`강화 성공률 ${p}%`,true);break}
+ case'enhance':{if(regions[g.region].kind!=='town')throw Error('강화는 마을에서만 가능합니다');const e=eq(g,c.id);if(g.gold<B.enhancementCost)throw Error('골드 부족');g.gold-=B.enhancementCost;const p=enhancementChance(e.enh);const success=chance(g,p*100);if(success)e.enh=integerSafe(e.enh+1);log(l,`${items[e.item].name} 강화 ${success?'성공':'실패'} · +${e.enh} · -${B.enhancementCost} G`);log(l,`강화 성공률 ${p}%`,true);break}
  case'buy':{shop(g);const d=items[c.item];if(!d||!Object.values(regions[g.region].shops).flat().includes(c.item)||!Number.isSafeInteger(c.count)||c.count<1||c.count>10000)throw Error('구매 항목 오류');const cost=integerSafe(d.price*c.count);if(cost>g.gold)throw Error('골드 부족');g.gold-=cost;addItem(g,c.item,c.count,'shop');log(l,`${d.name} ×${c.count} 구매`);break}
- case'sellGear':shop(g);if(new Set(c.ids).size!==c.ids.length||!c.ids.length)throw Error('판매 대상 오류');for(const id of c.ids){const e=removeGear(g,id);g.gold=integerSafe(g.gold+Math.floor(items[e.item].price*B.sellRate));log(l,`${items[e.item].name} 판매`)}break
- case'sellStack':shop(g);consume(g,c.item,c.count);g.gold=integerSafe(g.gold+Math.floor(items[c.item].price*B.sellRate)*c.count);log(l,`${items[c.item].name} ×${c.count} 판매`);break
+ case'sellGear':shop(g);if(new Set(c.ids).size!==c.ids.length||!c.ids.length)throw Error('판매 대상 오류');for(const id of c.ids){const e=removeGear(g,id),price=sellPrice(e.item);g.gold=integerSafe(g.gold+price);log(l,`${items[e.item].name} 판매 · 골드 +${price}`)}break
+ case'sellStack':{shop(g);consume(g,c.item,c.count);const price=integerSafe(sellPrice(c.item)*c.count);g.gold=integerSafe(g.gold+price);log(l,`${items[c.item].name} ×${c.count} 판매 · 골드 +${price}`);break}
  case'lock':eq(g,c.id).locked=!eq(g,c.id).locked;break
  case'discardGear':removeGear(g,c.id);break
  case'discardStack':consume(g,c.item,c.count);break
