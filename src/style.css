@@ -322,3 +322,7 @@
  .sale-row .sprite.small{width:23px}
  .sale-list{max-height:min(48dvh,440px)}
 }
+
+/* Preserve editable numeric drafts, including blank inputs, until an action validates them. */
+input[aria-invalid="true"]{border-color:#df927d}
+.input-hint{flex-basis:100%;color:#dfb4a6}
